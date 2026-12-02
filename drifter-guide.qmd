@@ -1,0 +1,586 @@
+---
+title: "Drifter Field Guide"
+subtitle: "Preparing, deploying and recovering a WhalePi drifter"
+toc-depth: 2
+number-sections: true
+crossref:
+  chapters: false
+---
+
+::: {.callout-note}
+This guide is adapted from the manual for the autonomous drifting hydrophone (DAMBuoy). It is a working
+document and is being updated as the system develops. For setting up and using the WhalePi recorder
+itself, see the [User Guide](guide.qmd).
+:::
+
+# Introduction
+
+The drifting autonomous marine buoy is a passive acoustic monitoring system that can be left to drift at
+sea for extended periods while collecting high-quality recordings. It is described on the
+[WhalePi Drifter](drifter.qmd) page. In short: a two-channel hydrophone array hangs on strengthened cable
+at around 100 m below a polypropylene drum, which holds a battery and a **WhalePi recorder** — a Raspberry
+Pi Zero 2 W running PAMGuard — that records broadband audio, GPS position and hydrophone depth.
+
+Because the drifter is left unattended for days or weeks and must be found again to get the data back,
+each one carries at least two independent trackers: a satellite tracker and a UHF LoRa tracker built from
+low-cost Meshtastic nodes.
+
+This guide covers preparing, deploying and recovering the drifter. How to use the WhalePi recorder itself —
+the phone app, the terminal, WhalePi Host and the data — is in the [User Guide](guide.qmd).
+
+![Typical configuration for open-ocean monitoring.](images/drifter_diagram.svg){width=80% fig-align="center"}
+
+## Quick start: a typical deployment
+
+A typical deployment, assuming you have an SD card already loaded with the WhalePi software, and that any
+data from earlier deployments has been backed up and cleared from the card:
+
+1. [Check the recorder](#pre-deployment-checks) with the WhalePi app.
+2. [Prepare the drifter](#preparing-the-drifter): battery, recorder, lid, hydrophone bag and trackers.
+3. [Deploy](#deployment) it, [track](#tracking-during-deployment) it, and [recover](#retrieval) it.
+4. [Get the data back](#after-recovery) and back it up.
+
+# The drifter's recorder
+
+![The WhalePi recorder hardware.](images/manual/image2.jpg){width=75% fig-align="center"}
+
+![How the recorder's parts connect.](images/recorder_wiring.svg){fig-align="center"}
+
+The WhalePi recorder is a low-power sound recorder and data-collection system that sits in a waterproof
+case inside the drum. At its heart is a **Raspberry Pi Zero 2 W** running WhalePi: PAMGuard, controlled by
+the WhalePiDog watchdog. An **E1DA COSMOS** ADC digitises two acoustic channels at 384 kHz so that
+full-spectrum recordings can be made. WhalePi also logs position from a **GPS** receiver and reads a
+**pressure sensor** that gives the depth of the hydrophone array. Recordings, and a database of the
+ancillary data, are written to the SD card.
+
+
+See the [User Guide](guide.qmd) for the software, and [How it works](firmware.qmd#how-it-works) for how
+the firmware fits together.
+
+# Pre-deployment checks
+
+## Power up
+
+1. Connect the WhalePi recorder box to a hydrophone, the 12 V power lead and an external GPS.
+2. Switch on the power: remove the magnet from the reed switch on the lid connector block, if fitted, and
+   slide the power switch on the circuit board to **ON**.
+3. The Pi boots and WhalePi starts — PAMGuard takes around 40 seconds to load.
+
+It is very important to check every part of data collection before deployment. Do a complete check in
+controlled conditions well beforehand — ashore, or on the mother vessel if a small boat will be used for
+deployment — then a final check with the system fully assembled just before launch.
+
+## Recorder checks
+
+Connect to the recorder with the WhalePi app — see
+[Connect with the WhalePi app](guide.qmd#connect-with-the-whalepi-app) in the User Guide — and check:
+
+1. **Is the depth sensor being read?** Check that the analogue sensor value appears on the Summary tab.
+
+2. **Is the GPS connected, with a fix?** The Pi Zero has **no built-in clock**, so a good GPS fix is
+   essential: it sets the time on all the data. Check that the position and the correct time appear on
+   the Summary tab.
+
+3. **Is sound being recorded on both channels?** Rub each hydrophone element in turn and watch the levels
+   in the app. Because Bluetooth is slow the display updates only every few seconds, but each channel
+   should respond clearly.
+
+4. **Do the recordings look right?** Make a short recording while rubbing or knocking the hydrophones —
+   try whistling at them too. Then:
+   - stop recording and switch off the power;
+   - take out the SD card and put it in a laptop (with an SD-to-USB adapter if needed);
+   - run [WhalePi Host](guide.qmd#copying-files-with-whalepi-host) and download the test recording;
+   - open it in PAMGuard and look at the spectrogram and the click detector output.
+
+   Recordings made with a long hydrophone cable on deck or in the lab will always pick up some electrical
+   noise that is not there when the system is deployed and earthed at sea — don't be too concerned by it.
+
+If anything fails, see [Troubleshooting](guide.qmd#troubleshooting) in the User Guide.
+
+If the recorder passes every check it can be sealed into the drum. Unless deployment is a long way off,
+we recommend leaving the unit powered on. If you need to switch it off, tape a magnet over the reed switch
+on the lid; removing the magnet switches the power back on without opening the lid.
+
+# Preparing the drifter
+
+## Onshore checklist spreadsheet
+
+The **WhalePi deployment checklist** is an Excel workbook that helps you check that every part of each
+drifter is present and tested, and records the serial numbers of its key components — which WhalePi box,
+hydrophone and trackers make up each system. Keep one workbook covering all the devices, with a worksheet
+for each deployment day, and fill it in for every system to be deployed.
+
+After deployment, add a summary of each deployment to the worksheet. These sheets form the basis of the
+record used to coordinate data collection and analysis.
+
+![The WhalePi checklist worksheet.](images/manual/image6.png)
+
+## What you need
+
+Prepare drifters well in advance. Each needs a **PAM drum** with its electronics and a charged battery, and
+a complete **hydrophone bag**.
+
+![Hydrophone bag (left) — hydrophone, floats, drogue and bungee — and PAM drum (right), which holds the
+battery and WhalePi recorder.](images/manual/image7.jpg){width=70% fig-align="center"}
+
+## PAM drum and electronics
+
+The blue PAM drum holds the WhalePi recorder and a 12 V lithium battery. The battery powers the recorder
+box and a 3-pin socket on the lid that supplies the trackers. The 12 V line runs through a **reed switch**
+on the lid so the power can be switched on and off without opening the drum. Automotive and Wago
+connectors make these connections and leave room for changes. Usually the battery is charged in place and
+the wiring does not need to be touched.
+
+- Make sure the battery is **fully charged**.
+- If a power meter is fitted, zero it by disconnecting and reconnecting it.
+
+A short lead with a two-pin waterproof connector attaches to the battery terminals, with a power meter
+connected to it (both optional — they can be removed if not needed or if they fail). From there, a lead
+ending in a 3-pin circular waterproof connector powers the recorder box, and a lead ending in a 3-pin
+waterproof connector takes 12 V out through the lid, to power trackers.
+
+::: {layout-ncol=3}
+![](images/manual/image10.jpg)
+
+![](images/manual/image11.jpg)
+
+![](images/manual/image12.jpg)
+:::
+
+The drifter uses a 12.8 V 50 Ah lithium battery, which should read **over 13 V** when fully charged.
+The battery is secured to the base plate with a strap (foam can be used to support it). Make sure the red
+and black power leads can be reached from above.
+
+::: {layout-ncol=3}
+![](images/manual/image13.jpg)
+
+![](images/manual/image14.jpg)
+
+![](images/manual/image15.jpg)
+:::
+
+Connect the power leads to the battery — red to positive, black to negative. The power meter should light
+up and show the battery voltage. With the recorder disconnected or switched off at the reed switch, the
+current should be close to 0 A. Once the buoy is running, the Ah and W readings show its power use.
+
+::: {layout-ncol=3}
+![](images/manual/image16.jpg)
+
+![](images/manual/image17.jpg)
+
+![](images/manual/image18.jpg)
+:::
+
+Next, connect the lid leads. For now, make only the 2-pin and 3-pin connections of the red and black leads.
+This leaves three blue circular leads, which go to the recorder.
+
+::: {layout-ncol=3}
+![](images/manual/image19.jpg)
+
+![](images/manual/image20.jpg)
+
+![](images/manual/image21.jpg)
+:::
+
+The three blue circular connectors attach to the WhalePi recorder box — from left to right above:
+**power, GPS and hydrophone**. Each has a different number of pins. Before connecting, check that there is
+no dirt or damp in the connectors. They push in firmly and the blue collar must be screwed tight.
+
+The GPS attaches to a Velcro patch on the underside of the lid. Make sure it is not directly under the
+stainless steel mast support in the centre of the lid, or under the solar tracker if one is fitted. Once
+everything is connected, place the recorder in the drum with foam padding to hold it.
+
+::: {layout-ncol=2}
+![](images/manual/image22.jpg)
+
+![](images/manual/image23.jpg)
+:::
+
+## Lid and sealing
+
+Place the leads carefully in the drum beside the recorder. Press the black lid firmly onto the drum,
+making sure no cables are trapped, then fit the open ring clamp over the flanges of the lid and drum.
+**This may need two people.**
+
+Press firmly on the clamp lever to close it. **It can snap shut, so keep fingers clear of the
+mechanism.** Put a cable tie through the holes in the lid and the lever so it cannot open.
+
+You now have a sealed PAM drum with its electronics connected.
+
+::: {layout-ncol=2}
+![](images/manual/image24.jpg)
+
+![The PAM drum sealed with its ring clamp.](images/manual/image25.jpg)
+:::
+
+## Hydrophone bag
+
+The bag holds the parts of the "mooring". Check it before every deployment to make sure **all components
+are present**.
+
+![From left to right: bungees, hydrophone, floats, drogue, and the hydrophone cable in the kit bag. Most
+streamers are permanently attached to the cable. Each component usually has a stainless steel carabiner
+that clips to a stainless ring on the hydrophone cable at the right position.](images/manual/image26.jpg)
+
+- Make sure all external plugs and sockets that are not already connected are protected by dust caps or
+  blanking plugs. Keep a few spares in the boat box.
+- Check the hydrophone and power connectors, and apply contact cleaner if needed.
+- Check that the O-ring under the blue threaded collar is present and in good condition.
+
+![The O-ring under the connector collar.](images/manual/image27.png){width=35% fig-align="center"}
+
+## Trackers
+
+Each system normally has two independent trackers: a **satellite** tracker (SPOT Trace, SMARTOne or
+Iridium Edge Solar) and a **LoRa** tracker that talks directly to a base station. See
+[Appendix A](#appendix-a-trackers) for details of each.
+
+### Satellite trackers
+
+1. Make sure the batteries are charged.
+2. Switch the unit on and leave it outside, with a clear view of the sky, for a while.
+3. Go online to the tracker's website and check that accurate positions are arriving, with no warnings
+   or errors.
+4. Fix the tracker to the lid. SPOT and SMARTOne trackers go under the lid, inside the drum — make sure
+   the correct face will point at the sky when the lid is on. Iridium Edge units screw onto a mount on top
+   of the lid.
+
+### LoRa trackers
+
+1. Switch on the trackers and a base station and take them somewhere with a view of the sky.
+2. Connect to the base station with a phone or tablet running the Meshtastic app.
+3. Check that each tracker appears in the base station's node list.
+4. Wait for the tracker to send a position, and check its readings.
+5. Use Meshtastic to request a position from the tracker.
+6. Repeat for every tracker to be used that day.
+
+## What to take on the boat
+
+Check that the following go with each drifter, with all the checks above complete. A waterproof aluminium
+box is very handy for tools, spares and equipment.
+
+- For each system:
+  - a fully charged and tested PAM drum and WhalePi recorder;
+  - the hydrophone bag — hydrophone, bungee, drogue, float string and carabiners;
+  - the terminal weight;
+  - the mast and flag, with the LoRa tracker.
+- Trackers charged, attached and tested — satellite and LoRa.
+- A tablet with the WhalePi checklist, the deployment database and the WhalePi app.
+- The LoRa base station (or the DogTrace handset, if used).
+- Gloves for deployment and recovery.
+- Spare blanking plugs, so every connection is protected on the boat.
+- Basic tools and a power meter.
+- Spare rope ties for stopping up the hydrophone cable.
+- Gaffer tape and insulating tape.
+- Personal kit: hat, sunscreen, sunglasses and water.
+
+## The tablet: recording deployments
+
+Use a rugged marine Android tablet, such as those made by
+[Sailproof](https://sailproof.shop/product/sp10s-10-inch-android-rugged-tablet/), running the Memento
+database app to record essential information ashore and at sea, for example:
+
+- deployment code and project;
+- drifter code, linking to the WhalePi checklist;
+- deployment location, date and time;
+- recovery date and time;
+- environmental conditions;
+- the people involved and the vessel;
+- anything else your project needs.
+
+# Deployment
+
+Deploying a drifter needs a vessel — here a RHIB — and **two or more people**.
+
+::: {layout-ncol=2}
+![](images/manual/image28.jpg)
+
+![The drifter in the RHIB. The hydrophone, cable and drogue are taken out of the bag and laid out in the
+order they will be needed.](images/manual/image29.jpg)
+:::
+
+1. Bring the PAM drum and the bag to where you will deploy from — usually the bow.
+2. Unzip the bag and take out the contents. Lay out the parts of the "mooring" in the order they will be
+   clipped on.
+3. Unfold the hydrophone cable with the figure of eight on the deck and the hydrophone end on top. Take the
+   time to make sure the figure of eight is the right way up, there are no tangles, and the cable can pay
+   out freely.
+4. Secure the drum end of the hydrophone cable to the boat.
+5. Attach the weight to the bottom of the hydrophone streamer and lower the hydrophone slowly, making sure
+   the cable uncoils smoothly.
+6. Clip on each component as its ring comes up on the cable: bottom of the bungee, top of the bungee and
+   drogue (you may need to open the drogue), then the flotation line. The rings are colour coded blue, red
+   and white.
+7. Tie the boat to the top end of the flotation string and let the array hang from it. The boat will lie
+   happily like this with plenty of slack in the hydrophone cable, giving plenty of time to finish the
+   deployment.
+8. Unfold the legs of the drum's frame and bolt the lead weight to the bottom of them.
+9. Connect the hydrophone connector to the socket on top of the drum.
+10. Put the mast into the stainless steel socket in the centre of the lid and secure it with its locking
+    pin.
+11. Connect the tracker power.
+12. Check that everything is working with the WhalePi app: **sound on both channels, GPS fix and time,
+    position and depth**.
+13. Take a screenshot of the WhalePi app summary.
+14. Fill in the drifter deployment record in Memento.
+15. Lift the drum carefully into the water. Make final checks on the WhalePi and that no equipment is left
+    on the boat.
+16. Let go.
+17. Watch for a while to make sure the buoy is riding well.
+18. Check that the LoRa tracker is working before moving too far away.
+
+::: {layout-ncol=2}
+![](images/manual/image30.jpg)
+
+![Remove the blanking plugs from the hydrophone and drum connectors only as they are joined. Check for
+dirt and keep water out of the terminals. Attach the cable to something secure on the boat while you
+work.](images/manual/image31.jpg)
+:::
+
+::: {layout-ncol=2}
+![](images/manual/image32.jpg)
+
+![](images/manual/image33.jpg)
+:::
+
+![The frame legs are folded for storage and transport. Before deployment, unstrap them, bring them down to
+the base of the drum, and bolt the lead weights to the two parts of the base.](images/manual/image34.jpg){width=75% fig-align="center"}
+
+![Floats clip to the stainless steel rings on the cable.](images/manual/image35.jpg){width=75% fig-align="center"}
+
+![Paying out the cable and clipping on the parts of the drifter.](images/manual/image36.jpg){width=75% fig-align="center"}
+
+![The drifter after deployment.](images/manual/image37.jpg){width=50% fig-align="center"}
+
+## Tracking during deployment
+
+Keep the whole team up to date with where the drifters are, using both the satellite and the LoRa
+trackers. Check them **every hour or so**, and make sure you understand the tides so you can predict where
+each drifter will go.
+
+## Retrieval
+
+Recovery needs a vessel, preferably small enough for the drifter to be lifted aboard by hand — here a RHIB.
+Larger vessels can be used, but plan with the crew beforehand how the system will be brought on deck
+without damaging it.
+
+1. **At least two people** are needed to recover a drifter safely.
+2. Approach the drifter slowly, with people ready to take hold of the buoy.
+3. Once you have it, lift the buoy carefully aboard, watching that the mast does not catch on the boat.
+   Laying the drifter on its side protects the frame and cables.
+4. Tie the boat to the top end of the float string and let it ride from it.
+5. With blanking plugs ready, disconnect the hydrophone and the tracker power, and fit the plugs at once to
+   keep water, salt and dirt out of the connectors.
+6. Take the mast off the lid by removing its pin, and stow it safely.
+7. Unbolt the base weight, fold up the frame legs and tie them. **Watch the base weight — it can land on
+   your toes.**
+8. Move the drum out of the way to leave room to coil the hydrophone cable.
+9. Pull in the hydrophone cable, coiling it carefully on deck in a **figure of eight** to avoid twists and
+   tangles and so it folds easily into the bag.
+10. Unclip each component as it comes up: the floats first, then the drogue, which can be heavy — one
+    person may need to hold it while another pulls it aboard.
+11. Keep coiling in a figure of eight. This works best with two people: one pulling in slowly while the
+    other lays the cable in the eight.
+12. The hydrophone and chain weight come up last. The weight is heavy to lift over the side, so get help.
+    Detach it and lay the hydrophone with the cable.
+13. **Stop up the cable well before stowing it**, to stop it tangling: at least one tie across the waist of
+    the eight and one round each loop.
+14. Fold the tied cable into a single circle and put it in the bag.
+15. Record the recovery time, conditions and position in Memento.
+16. Put the floats, drogue and bungees in the bag too. Only the weights, the mast and the LoRa trackers stay
+    outside it.
+17. Back ashore or on the larger vessel, rinse everything with fresh water, if available, and leave it to
+    dry.
+18. Check the connectors for water, salt or dirt. If salt water has got in, wash them thoroughly with fresh
+    water and let them dry.
+19. Apply contact cleaner.
+20. Check the O-rings in the connectors.
+21. Check all the rope connections on the hydrophone — the rings and the terminal weight loop.
+22. Check the streamer. If there are air bubbles it may need topping up with oil. Any sign of water getting
+    in needs attention straight away.
+
+![Approaching the drifter with two people and a boat hook.](images/manual/image38.jpg)
+
+::: {layout-ncol=3}
+![](images/manual/image39.jpg)
+
+![Removing the mast.](images/manual/image40.jpg)
+
+![](images/manual/image41.jpg)
+:::
+
+::: {layout-ncol=2}
+![](images/manual/image42.jpg)
+
+![Unbolting the base weight so the legs can be folded up — a compact way to carry the drifter on a small
+boat.](images/manual/image43.jpg)
+:::
+
+::: {layout-ncol=2}
+![](images/manual/image44.jpg)
+
+![Tie the legs in the upright position. If they are not secured, the legs and their lead weights can fall
+on someone or trip them.](images/manual/image45.jpg)
+:::
+
+::: {layout-ncol=2}
+![](images/manual/image46.jpg)
+
+![Disconnecting the hydrophone and fitting blanking plugs to the cable and the drum.](images/manual/image30.jpg)
+:::
+
+::: {layout-ncol=3}
+![](images/manual/image47.jpg)
+
+![Pulling in the cable and starting the figure-of-eight coil.](images/manual/image48.jpg)
+
+![](images/manual/image49.jpg)
+:::
+
+::: {layout-ncol=2}
+![](images/manual/image50.jpg)
+
+![Pulling in the hydrophone and coiling it on deck.](images/manual/image51.jpg)
+:::
+
+::: {layout-ncol=2}
+![](images/manual/image52.jpg)
+
+![Around 200 m of cable comes in. Keeping it in a figure of eight avoids mess and tangles. Swap roles
+now and then to rest.](images/manual/image53.jpg)
+:::
+
+::: {layout-ncol=2}
+![](images/manual/image54.jpg)
+
+![The hydrophone and chain weight come aboard last.](images/manual/image55.jpg)
+:::
+
+![Tie the cable across the middle of the eight. This holds it together and marks the centre of the folded
+cable.](images/manual/image56.jpg){width=70% fig-align="center"}
+
+::: {layout-ncol=2}
+![](images/manual/image57.jpg)
+
+![Fold the cable into a single circle and put it in the bag. It should fit easily — if it doesn't, it was
+not laid and folded properly.](images/manual/image58.jpg)
+:::
+
+![Floats, drogue and bungees go in the bag too.](images/manual/image59.jpg){width=70% fig-align="center"}
+
+## Long-term storage
+
+At the end of a project, check the equipment and prepare it for storage.
+
+- With the blanking plugs still in and the drum still sealed, wash everything that has been in the water —
+  drum, drogue, hydrophones and so on — with fresh water and leave it to dry.
+- Note the battery voltage and power used on the checklist, then charge the batteries. They can stay in the
+  drums while charging.
+- Once dry, open the drum by releasing the ring clamp carefully.
+- For long-term storage, **disconnect the battery**. The drum is a convenient, safe place to keep it.
+  Check its voltage now and then and charge it occasionally to get the most life from it.
+- Use silica gel desiccant bags in anything closed up for a long time — recorder boxes, LoRa enclosures and
+  drums.
+- Most of the rest of the equipment fits in the kit bag.
+
+::: {layout-ncol=2}
+![](images/manual/image60.jpg)
+
+![Use contact cleaner on the metal pins and sockets. Leave connectors uncapped for long-term
+storage.](images/manual/image61.jpg)
+:::
+
+
+# After recovery
+
+Back in a controlled environment, take the WhalePi recorder out of the drum, open its case and remove the
+SD card. Then download the data with WhalePi Host and clear the card for the next deployment, as described
+in [Getting data off a WhalePi](guide.qmd#getting-data-off-a-whalepi).
+
+## Field data
+
+- Download and back up the Memento database.
+- Copy the essential deployment and recovery information from Memento (or the field notebook) into the
+  checklist spreadsheet started during the equipment checks.
+
+## Data backup
+
+- Back up the audio and the database in **at least two places**.
+- Use the WhalePi checklist as the basis of a table summarising equipment and deployments, adding the field
+  data to the worksheets started during the checks.
+- Gather the worksheets into an archive workbook.
+
+# Appendix A: Trackers {.unnumbered}
+
+Drifters must be tracked while deployed, to follow their movements and find them for recovery. We use two
+kinds of tracker.
+
+**Satellite trackers** send their positions via satellite to a website, where anyone with internet access
+can see them. A subscription is needed.
+
+**Direct trackers** transmit straight to a receiver on the boat. They are partly a backup, but can also
+report more often than satellite trackers, giving more up-to-date positions, and they need no subscription
+or third-party infrastructure.
+
+The WhalePi recorder logs its own GPS track, so downloading tracker data afterwards is rarely needed —
+trackers are mainly for finding the drifter.
+
+## Satellite trackers
+
+**SPOT Trace.** Small, light and relatively cheap, and service contracts are easy to set up and move between
+devices on the website. However, SPOT uses the Globalstar network, which has gaps in coverage, some in areas
+likely to be of interest; battery life is limited; and contracts are inflexible, so occasional use can be
+expensive. SPOT trackers work well attached to the inside of the drum lid, which protects them and gives
+access to an extra battery for long deployments.
+
+![SPOT satellite tracker.](images/manual/image74.jpeg){width=35% fig-align="center"}
+
+**SMARTOne.** Much like SPOT. Subscriptions are harder to set up, but may be more flexible once in place. It
+needs (expensive) lithium batteries rather than NiMH, and it is hard to tell when they need changing. Its
+coverage has the same gaps as SPOT.
+
+**Iridium Edge Solar.** Uses the Iridium network, which covers the whole globe, and is solar powered, so it
+should keep running indefinitely. Contracts are flexible, which helps keep costs down. It costs more to buy
+than SPOT, and is too bulky and heavy to mount high on the mast; it works best mounted flat on the drum lid
+with its solar panel facing up. Its position data can be viewed and downloaded from the
+[Rock7 Core](https://core.rock7.com) website.
+
+![Iridium Edge Solar tracker.](images/manual/image75.png){width=35% fig-align="center"}
+
+## Direct (LoRa) trackers
+
+**DogTrace.** We adapted the commercial DogTrace X30 system, made for tracking hunting dogs, and used it
+routinely to track drifters in coastal tidal waters at ranges of around 20 km. It is robust, the handheld
+receiver shows bearings and is easy to use in a small boat underway, and there is a good phone and tablet
+app. But the collars are an awkward shape to fit into a waterproof housing, needed modifying to take an
+external power bank, can't be set to transmit less often to save power, and are relatively expensive.
+
+![DogTrace collars and handset. The collars, voltage converters and extra batteries were mounted in
+waterproof tubes.](images/manual/image77.png)
+
+**Meshtastic.** DogTrace uses LoRa — a long-range, low-power radio technology that lets small transmitters
+and receivers communicate over tens of kilometres. [Meshtastic](https://meshtastic.org) is popular, free,
+open-source software for building networks of LoRa devices, and there is a good choice of affordable LoRa
+hardware to run it. A Meshtastic tracking system has several advantages:
+
+- **Cost** — the hardware costs around a tenth as much as dog trackers.
+- **Power** — the units are easily run from an external supply, and the transmission rate can be reduced
+  to save energy.
+- **Range** — direct range is similar to DogTrace, but Meshtastic devices form a mesh, so positions from a
+  distant drifter that is out of range can be relayed through nearer ones.
+- **Practicality** — the units are easier to fit into waterproof enclosures and build into drifters.
+
+# Appendix B: Tools and spares {.unnumbered}
+
+- Boat box (for example, a Zarges case)
+- Screen and keyboard (Raspberry Pi models are best), USB extender and HDMI cable
+- Small mixer and a stereo XLR–XLR extender lead
+- SD card adapter (not all are compatible — check before you go)
+- Spare assembled WhalePi board and, ideally, a spare COSMOS ADC
+- One set of spare plugs and sockets
+- One set of spare end caps and blanking plugs
+- Contact cleaner and potting compound
+- Spare carabiners and rings
+- Electrical tape, gaffer tape and heat shrink
+- Tools
+- Marker pens and a notebook

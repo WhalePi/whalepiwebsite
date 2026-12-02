@@ -1,0 +1,361 @@
+---
+title: "User Guide"
+subtitle: "Setting up, checking and getting data from a WhalePi"
+toc-depth: 2
+number-sections: true
+crossref:
+  chapters: false
+---
+
+::: {.callout-note}
+This guide covers any WhalePi — a Raspberry Pi running the WhalePi firmware. For preparing, deploying and
+recovering the drifting buoy, see the [Drifter Field Guide](drifter-guide.qmd).
+:::
+
+# Introduction
+
+A WhalePi is a Raspberry Pi — usually a Raspberry Pi Zero 2 W — running PAMGuard to collect acoustic data.
+A sound card digitises one or more hydrophones, and PAMGuard records the audio and logs GPS and other
+sensors, and can run detectors in real time. Everything is written to the Pi's SD card.
+
+The Pi runs a **headless** operating system: there is no desktop, and anything not handled by the WhalePi
+software is done by typing commands in a terminal. To avoid that for day-to-day work, a set of programs
+handles almost everything needed in normal use:
+
+| Program | Runs on | Used for |
+|---|---|---|
+| **PAMGuard** | WhalePi recorder | Recording audio, logging GPS and depth (and running detectors) |
+| **WhalePiDog** | WhalePi recorder | Starting and watching PAMGuard; answering Bluetooth commands |
+| **WhalePi installer** | WhalePi recorder | Setting up a new SD card with one command |
+| **WhalePi app** | Android or iOS phone/tablet | Checking status and starting/stopping in the field |
+| **WhalePi Host** | Windows or macOS computer | Copying data off, and clearing, the SD card |
+| **SUD Unarchiver** | Windows, macOS or Linux computer | Decompressing and checking recordings |
+
+
+See [How it works](firmware.qmd#how-it-works) on the firmware page for how these fit together, and the
+[Software](software.qmd) page for more about each.
+
+The Pi Zero has no on-board storage: the operating system, the WhalePi software and all the data are on a
+single removable **SD card**. This guide does not cover acoustic analysis in PAMGuard — for that, see the
+tutorials and help at [pamguard.org](https://www.pamguard.org).
+
+# Setting up a WhalePi
+
+If you have been given an SD card that already has the WhalePi software on it, skip to
+[Installing the WhalePi app](#installing-the-whalepi-app).
+
+## Installing Raspberry Pi OS
+
+The SD card needs a suitable operating system. Install it from any Windows, macOS or Linux computer using
+**Raspberry Pi Imager**, from [raspberrypi.com/software](https://www.raspberrypi.com/software/).
+
+1. Install and open Imager, and put the SD card in your computer.
+2. Choose **Raspberry Pi OS (other) → Raspberry Pi OS Lite (64-bit)**.
+3. In the settings, set the hostname (for example `whalepi`) and the username to **`whalepi`** with a
+   password of your choice. The WhalePi software expects the username `whalepi`.
+4. Enter the Wi-Fi network name and password the Pi should use. Imager suggests the network your computer
+   is on.
+5. Write the card.
+
+::: {layout-ncol=2}
+![Choose Raspberry Pi OS Lite (64-bit).](images/manual/image63.png)
+
+![Set the hostname.](images/manual/image64.png)
+:::
+
+::: {layout-ncol=2}
+![Set the username to whalepi.](images/manual/image65.png)
+
+![Enter the Wi-Fi network the Pi should join.](images/manual/image66.png)
+:::
+
+::: {.callout-tip}
+## Getting a Pi online in the field
+It is very useful for the Pi to reach the internet, but setting up a new Wi-Fi network from the terminal
+is awkward. The Pi automatically joins the network entered in Imager — but that network may be far away
+once you are in the field. Instead, enter the name and password of a **hotspot you can always create**,
+on a phone, tablet or travel router. Any device can provide the hotspot, as long as it uses the same name
+and password, so whenever a Pi needs the internet, switch the hotspot on and the Pi will join it.
+:::
+
+::: {.callout-note}
+Raspberry Pi OS Lite is **headless**: there is no desktop, and the Pi is controlled by typing commands in a
+terminal (in the Bash shell). You can reach the terminal with a screen and keyboard plugged into the Pi,
+over SSH from another computer on the same network, or with
+[Raspberry Pi Connect](https://www.raspberrypi.com/software/connect/).
+:::
+
+## Installing the WhalePi software
+
+The Pi must be connected to the internet for this step, so it is convenient to do it straight after
+installing the operating system, while the Pi is on the network you set up.
+
+1. Log in to the Pi — with a screen and keyboard, over SSH, or with Raspberry Pi Connect (which lets you
+   copy and paste).
+2. In the terminal, enter:
+
+   ```bash
+   curl -sSL https://raw.githubusercontent.com/WhalePi/install_whalepi/main/install_whalepi.sh | sudo bash
+   ```
+
+3. The installer asks for a **unit number**. If you type `13`, the recorder is called **WhalePi_13** and its
+   recordings are named `PAM13_…`, for example `PAM13_20260709_123244_555.sud`.
+4. The installer then sets everything up: Java, Bluetooth support, PAMGuard and the `whalepidog` service
+   that starts PAMGuard whenever the Pi powers on.
+5. Reboot when it finishes (`sudo reboot`). WhalePi starts automatically.
+
+Full details, a `.deb` package alternative and manual steps are in the
+[install_whalepi repository](https://github.com/WhalePi/install_whalepi).
+
+## Installing the WhalePi app
+
+The WhalePi app runs on Android and iOS phones and tablets.
+
+**iOS** — install it from the [App Store]({{< var appstore-url >}}).
+
+**Android** — Android can install apps from a file. Download the
+[latest APK]({{< var android-apk >}}) from GitHub (or see all
+[releases]({{< var android-releases >}})) on your phone or tablet, then tap the downloaded file to install
+it. You may need to allow installs from your browser or file manager when asked.
+
+![Scan to open the Android download page.](images/manual/image67.jpeg){width=180px fig-align="center"}
+
+## Installing WhalePi Host
+
+WhalePi writes its data to an ext4 partition that Windows and macOS cannot read. WhalePi Host lets you
+download data from the SD card on an ordinary computer, and clear the card quickly for the next deployment.
+
+Download the latest installer from the [WhalePi Host releases page]({{< var whalepihost-download >}}). The
+installers include their own Java runtime, so nothing else is needed.
+
+- **Windows** — WhalePi Host needs to open the whole disk, which Windows allows only for administrators:
+  right-click WhalePi Host and choose **Run as administrator**.
+- **macOS** — the first time, WhalePi Host may ask you to join the `operator` group so it can read the card,
+  and shows the command to do so.
+
+# Checking a WhalePi
+
+## Power up
+
+1. Connect the hydrophone(s) to the sound card, plus the GPS and any sensors.
+2. Switch on the power. The Pi boots and WhalePi starts — PAMGuard takes around 40 seconds to load.
+
+WhalePi resumes in whatever state it was last left in: if it was recording when it was switched off, it
+starts recording again; if it had been stopped, it stays idle until it is told to start.
+
+## Connect with the WhalePi app
+
+The WhalePi app talks to the recorder over Bluetooth, so you can check its status and start or stop it
+without opening anything up. (To install it, see [Installing the WhalePi app](#installing-the-whalepi-app).)
+
+1. Open the WhalePi app on your Android or iOS phone or tablet.
+2. A list of nearby Bluetooth devices appears. Select the right recorder — it is named after its unit
+   number, for example **WhalePi_13** for unit 13.
+3. Connecting takes a few seconds, after which the app shows the **Summary** screen.
+
+::: {layout-ncol=2}
+![The device list. Several WhalePi units can be in range at once — pick the one you want.](images/manual/image4.png)
+
+![The Summary tab of a recorder that is running and recording.](images/manual/image5.png)
+:::
+
+The **Summary** tab is a live dashboard: audio levels for each channel (with dB values and LOW/MED/HIGH
+indicators), recorder state and file size, disk space remaining, GPS position and fix status, NMEA
+sentences, analogue sensor readings (depth) and Pi temperature. Tap **REFRESH** to fetch the latest data,
+or turn on **AUTO** to update every 5 seconds. The header shows whether the app is **CONNECTED** and when
+the last update arrived, so you can tell at a glance whether the data is live.
+
+The **START** and **STOP** buttons control recording. Stopping leaves PAMGuard loaded but idle, so it
+starts again immediately when START is pressed. Start and stop also set what happens after a power cut:
+a unit that was started will start recording again by itself when power returns.
+
+The **Terminal** tab sends commands to the WhalePiDog watchdog — such as `ping`, `status`, `summary`,
+`start` and `stop` — and shows its timestamped replies.
+
+## Checklist
+
+1. **Is the GPS connected, with a fix?** The Pi has **no built-in clock**, so a good GPS fix is essential:
+   it sets the time on all the data. Check that the position and the correct time appear on the Summary
+   tab.
+
+2. **Is sound being recorded on every channel?** Rub or tap each hydrophone in turn and watch the levels
+   in the app. Because Bluetooth is slow the display updates only every few seconds, but each channel
+   should respond clearly.
+
+3. **Are the sensors being read?** Check that analogue sensor values, such as depth, appear on the Summary
+   tab.
+
+4. **Do the recordings look right?** Make a short recording while rubbing or knocking the hydrophones —
+   try whistling at them too. Then:
+   - stop recording and switch off the power;
+   - take out the SD card and put it in a laptop (with an SD-to-USB adapter if needed);
+   - run [WhalePi Host](#copying-files-with-whalepi-host) and download the test recording;
+   - open it in PAMGuard and look at the spectrogram and any detector output.
+
+   Recordings made with a long hydrophone cable on deck or in the lab will always pick up some electrical
+   noise that is not there once the system is deployed and earthed in the water — don't be too concerned
+   by it.
+
+If anything fails, see [Troubleshooting](#troubleshooting).
+
+## Using the terminal instead of the app
+
+The app is convenient, but Bluetooth is slow, so it can only refresh every few seconds. Logged in to the Pi
+(with a screen and keyboard, over SSH, or with Raspberry Pi Connect), you get a more responsive view. In the
+terminal, enter:
+
+```bash
+tmux attach -t pamguard
+```
+
+This opens WhalePiDog's terminal display. Once PAMGuard has loaded (around 40 seconds) it shows the same
+summary as the phone app, but updating faster.
+
+![WhalePiDog's summary view in the terminal.](images/manual/image68.png){width=65% fig-align="center"}
+
+As well as everything the app does, the terminal display has a live **log** of PAMGuard's output (press
+`l`) and a **resource monitor** (press `d`) — useful for checking that the Pi isn't running out of memory or
+CPU. It is a good way to check the system when no phone is available or the app can't connect, and to
+troubleshoot.
+
+If WhalePi is not set to start automatically, start it by hand:
+
+```bash
+cd /home/whalepi/pamguard_pizero
+./whalepidog_pizero_tmux.sh
+```
+
+More help is in the
+[troubleshooting guide](https://github.com/WhalePi/install_whalepi/blob/main/troubleshoot.md).
+
+# Getting data off a WhalePi
+
+WhalePi stores its data on the SD card in:
+
+| What | Where (on the Pi) |
+|---|---|
+| Audio recordings (`.sud` files, in day folders) | `/home/whalepi/PAMRecordings` |
+| GPS, depth and other data | `/home/whalepi/whalepi_database.sqlite3` |
+| PAMGuard detector output (if detectors are used) | `PAMBinary` folder |
+| PAMGuard configuration and WhalePi settings | `/home/whalepi/pamguard_pizero` |
+
+Windows and macOS cannot read these files directly, because they are on a Linux **ext4** partition.
+**WhalePi Host** is a program written for exactly this: it reads the card on a Windows or Mac computer and
+lets you download, and then delete, the recordings and database. Download it from the
+[WhalePi Host releases page]({{< var whalepihost-download >}}) (see
+[Installing WhalePi Host](#installing-whalepi-host)).
+
+## Copying files with WhalePi Host
+
+![WhalePi Host is the easiest way to download data from the SD card.](images/software/screenshot.png){width=75% fig-align="center"}
+
+1. Put the SD card in the computer and run WhalePi Host.
+2. Select the card and press **Read card**.
+3. Tick the files and folders you want to download.
+4. Choose where to copy them — often an external hard drive.
+5. Press **Download**.
+
+When the download finishes, check that the number and size of files in the destination folder make sense.
+
+## Clearing the SD card
+
+Before the next deployment you will want to clear the old recordings and reset the database to free up
+space. **Always make sure the data has been downloaded and backed up first.**
+
+In WhalePi Host, tick the recordings and database and press the red bin beside **Download**. It lists what
+will be deleted and asks you to confirm twice. Do not delete the configuration unless you really mean to —
+without `whalepidog_settings.json`, neither the Pi nor WhalePi Host will recognise the card.
+
+![Deleting from a card in WhalePi Host.](images/software/delete.png){width=50% fig-align="center"}
+
+## Copying files without WhalePi Host
+
+1. Plug a USB drive into the Pi.
+2. Stop recording (STOP button, or send `stop`).
+3. In the app's Terminal tab (or the terminal display), send `copydata`. The reply lists the drives
+   attached, numbered.
+4. Send `copydata 1` (or the number of the drive you want). Progress is reported as it copies.
+
+The recordings folder is copied into a folder of the same name on the drive, and the database to the top
+level of the drive. When copying several units to one drive, move or rename these between units so one
+unit's data does not mix with another's.
+
+## Deleting files with the app
+
+**Make sure the data has been downloaded and backed up first.**
+
+1. Stop recording (STOP button, or send `stop`).
+2. In the Terminal tab send `deletewav`. The reply names the folder that will be erased.
+3. Send `deletewav yes` to delete all the recordings.
+4. Send `deletedatabase`, then `deletedatabase yes`, to delete the database and create a fresh, empty one.
+
+## Deleting files in the terminal
+
+```bash
+# Delete all audio files
+rm -rf /home/whalepi/PAMRecordings/*
+
+# Remove the old database and create a fresh empty one
+rm /home/whalepi/whalepi_database.sqlite3
+sqlite3 /home/whalepi/whalepi_database.sqlite3 "VACUUM;"
+
+# Check the space has been freed
+df -h
+```
+
+Then restart PAMGuard, or reboot the Pi, to start recording to the clean card.
+
+# Processing and backup
+
+WhalePi's audio files are **`.sud` files with X3 lossless compression**. PAMGuard reads them directly, but
+for faster processing, or to use them in other programs, you may want to decompress them to `.wav`.
+[SUD Unarchiver](https://github.com/Sound-Net/sudunarchiver) does this, and can also check a deployment for
+problems before you start.
+
+Back up the audio and the database in **at least two places** before clearing the card.
+
+# Changing WhalePi settings
+
+::: {.callout-warning}
+Most users will never need to change these settings. They are for those who want to run their own PAMGuard
+configuration — for example, to run a detector alongside the recordings.
+:::
+
+The main settings file is:
+
+```
+/home/whalepi/pamguard_pizero/whalepidog_settings.json
+```
+
+It sets the unit's name, the PAMGuard configuration (`.psfx`) to run, where recordings and the database are
+saved, memory limits, the watchdog's timings and the Bluetooth options. There are two ways to edit it:
+
+- **WhalePi Host** — put the card in your computer and use the **Settings** tab, which shows the file as a
+  form and checks the values before saving.
+- **On the Pi** — log in and edit it in a text editor:
+
+  ```bash
+  nano /home/whalepi/pamguard_pizero/whalepidog_settings.json
+  ```
+
+Every field is described in the [WhalePiDog README](https://github.com/WhalePi/whalepidog/blob/main/README.md).
+To run a different PAMGuard configuration, build and test the `.psfx` file in desktop PAMGuard (a Raspberry
+Pi 4 or 5 running the full PAMGuard interface makes a good test bench), copy it to
+`/home/whalepi/pamguard_pizero`, and point `psfxFile` at it.
+
+# Troubleshooting
+
+**Hydrophone.** Listening to the hydrophone directly is often a good first step. Use the small mixer/amp in
+the tool kit, powered from a power bank: unplug the two XLR leads from the COSMOS ADC and plug them into a
+stereo XLR extender lead to the mixer. You should hear the hydrophones directly. When deployed, the whole
+system is earthed through an earthing collar above the streamer; on deck or in the lab it isn't, and there
+is a lot of electrical noise from the boat, so don't worry too much about background electrical noise.
+
+**Depth.** The pressure sensor in the streamer outputs a current from 4 mA at 0 bar (absolute) to 20 mA at
+its maximum rated pressure (usually 16 bar absolute). The recorder's ADC reads the voltage this produces
+across a 47 Ω resistor in the sensor's return line. Measure the voltage across the resistor with a meter
+and check it agrees with the value shown in the app.
+
+**Software.** More troubleshooting suggestions and utilities are in the
+[install_whalepi troubleshooting guide](https://github.com/WhalePi/install_whalepi/blob/main/troubleshoot.md).
+These need some familiarity with the Raspberry Pi.

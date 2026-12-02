@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 860" role="img" aria-labelledby="t d">
+  <title id="t">WhalePi drifter configuration</title>
+  <desc id="d">The buoy and recorder at the surface with a mast and flag, a string of floats, a drogue at about 15 m, a bungee, and a two-channel hydrophone array with orientation sensor and 6 kg terminal weight at about 100 m depth.</desc>
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16324A"/>
+      <stop offset="0.35" stop-color="#11243A"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+    <linearGradient id="drum" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2E7FC0"/>
+      <stop offset="0.5" stop-color="#3C97DB"/>
+      <stop offset="1" stop-color="#2569A3"/>
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9AA3AE"/>
+      <stop offset="0.5" stop-color="#D7DCE2"/>
+      <stop offset="1" stop-color="#8A929C"/>
+    </linearGradient>
+    <style>
+      .lbl  { font: 600 15px "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #E8E8E8; }
+      .sub  { font: 400 13px "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #B0B0B0; }
+      .mono { font: 600 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #5DADE2; }
+      .dim  { font: 400 11px "JetBrains Mono", Menlo, Consolas, monospace; fill: #6C6C7A; }
+      .lead { stroke: #6C6C7A; stroke-width: 1; fill: none; }
+      .rope { stroke: #E8E8E8; stroke-width: 2.2; fill: none; stroke-linecap: round; }
+      .float{ fill: #F4D03F; stroke: #121218; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <!-- background -->
+  <rect width="680" height="860" rx="10" fill="#1E1E26"/>
+  <rect x="0" y="170" width="680" height="690" fill="url(#sea)"/>
+  <rect x="0" y="842" width="680" height="18" fill="#0B1220"/>
+  <path d="M0 170 Q 20 164 40 170 T 80 170 T 120 170 T 160 170 T 200 170 T 240 170 T 280 170 T 320 170 T 360 170 T 400 170 T 440 170 T 480 170 T 520 170 T 560 170 T 600 170 T 640 170 T 680 170" stroke="#5DADE2" stroke-width="2" fill="none"/>
+  <text x="664" y="160" text-anchor="end" class="dim">water line</text>
+
+  <!-- depth scale -->
+  <g>
+    <line x1="636" y1="170" x2="636" y2="540" stroke="#2A2A35" stroke-width="2"/>
+    <line x1="636" y1="600" x2="636" y2="800" stroke="#2A2A35" stroke-width="2"/>
+    <g class="dim" text-anchor="end">
+      <line x1="630" y1="170" x2="642" y2="170" stroke="#6C6C7A"/>
+      <text x="626" y="186">0 m</text>
+      <line x1="630" y1="318" x2="642" y2="318" stroke="#6C6C7A"/><text x="626" y="322">~7.5 m</text>
+      <line x1="630" y1="405" x2="642" y2="405" stroke="#6C6C7A"/><text x="626" y="409">~15 m</text>
+      <line x1="630" y1="740" x2="642" y2="740" stroke="#6C6C7A"/><text x="626" y="744">~100 m</text>
+    </g>
+    <!-- break marks -->
+    <path d="M626 548 l20 -8 M626 560 l20 -8" stroke="#6C6C7A" stroke-width="1.5"/>
+    <path d="M261 548 l26 -10 M261 562 l26 -10" stroke="#6C6C7A" stroke-width="1.5"/>
+    <text x="340" y="560" class="dim">not to scale</text>
+  </g>
+
+  <!-- buoy: mast, flag, drum, frame -->
+  <line x1="130" y1="40" x2="130" y2="128" stroke="#B0B0B0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M132 42 L176 56 L132 70 Z" fill="#E74C3C"/>
+  <rect x="104" y="124" width="52" height="88" rx="12" fill="url(#drum)" stroke="#121218" stroke-width="1.5"/>
+  <rect x="100" y="122" width="60" height="8" rx="3" fill="#2A2A35"/>
+  <rect x="114" y="150" width="32" height="22" rx="3" fill="#121218" opacity=".55"/>
+  <circle cx="122" cy="161" r="2.5" fill="#58D68D"/>
+  <line x1="128" y1="161" x2="140" y2="161" stroke="#5DADE2" stroke-width="2"/>
+  <path d="M112 212 L112 250 M148 212 L148 250" stroke="#B0B0B0" stroke-width="3"/>
+  <rect x="104" y="250" width="52" height="12" rx="2" fill="#6C6C7A"/>
+
+  <!-- tether to surface floats -->
+  <path class="rope" d="M156 150 C 190 150, 196 170, 228 170 L 268 170"/>
+  <g class="float">
+    <ellipse cx="226" cy="170" rx="9" ry="6"/>
+    <ellipse cx="236" cy="168" rx="9" ry="6"/>
+    <ellipse cx="246" cy="167" rx="9" ry="6"/>
+    <ellipse cx="256" cy="168" rx="9" ry="6"/>
+    <ellipse cx="266" cy="170" rx="9" ry="6"/>
+  </g>
+  <!-- hanging float string -->
+  <path class="rope" d="M274 172 L 274 318"/>
+  <g class="float">
+    <ellipse cx="274" cy="194" rx="8" ry="10"/>
+    <ellipse cx="274" cy="218" rx="8" ry="10"/>
+    <ellipse cx="274" cy="242" rx="8" ry="10"/>
+    <ellipse cx="274" cy="266" rx="8" ry="10"/>
+    <ellipse cx="274" cy="292" rx="10" ry="13"/>
+    <ellipse cx="274" cy="320" rx="10" ry="13"/>
+  </g>
+  <!-- slack hydrophone cable from drum to bottom of float string -->
+  <path d="M156 196 C 196 200, 196 340, 274 340" stroke="#58D68D" stroke-width="2.2" fill="none" stroke-dasharray="0" stroke-linecap="round"/>
+
+  <!-- main cable down -->
+  <path class="rope" d="M274 334 L 274 395"/>
+  <path d="M274 334 L 274 540 M274 570 L 274 640" stroke="#58D68D" stroke-width="2.2" fill="none"/>
+
+  <!-- drogue -->
+  <line x1="274" y1="405" x2="300" y2="396" stroke="#B0B0B0" stroke-width="1.5"/>
+  <line x1="274" y1="405" x2="300" y2="414" stroke="#B0B0B0" stroke-width="1.5"/>
+  <path d="M300 386 L 352 405 L 300 424 Z" fill="#2A2A35" stroke="#B0B0B0" stroke-width="1.5"/>
+  <path d="M300 386 L 300 424" stroke="#E8E8E8" stroke-width="2"/>
+
+  <!-- bungee with slack cable bypass -->
+  <line x1="274" y1="420" x2="274" y2="500" stroke="#5DADE2" stroke-width="6" stroke-linecap="round"/>
+  <path d="M274 420 C 236 440, 236 480, 274 500" stroke="#58D68D" stroke-width="2" fill="none"/>
+
+  <!-- orientation sensor + hydrophone array + weight -->
+  <rect x="267" y="640" width="14" height="18" rx="2" fill="#F4D03F"/>
+  <rect x="263" y="660" width="22" height="118" rx="5" fill="url(#tube)" stroke="#121218"/>
+  <circle cx="274" cy="684" r="5" fill="#121218"/><circle cx="274" cy="684" r="2.2" fill="#5DADE2"/>
+  <circle cx="274" cy="752" r="5" fill="#121218"/><circle cx="274" cy="752" r="2.2" fill="#5DADE2"/>
+  <rect x="262" y="782" width="24" height="18" rx="2" fill="#6C6C7A" stroke="#121218"/>
+
+  <!-- labels: buoy -->
+  <text x="24" y="140" class="lbl">Buoy &amp;</text>
+  <text x="24" y="158" class="lbl">recorder</text>
+  <text x="24" y="194" class="sub">WhalePi in</text>
+  <text x="24" y="210" class="sub">a PAM drum</text>
+  <text x="184" y="60" class="sub">mast, flag</text>
+  <text x="184" y="76" class="sub">&amp; LoRa tracker</text>
+  <text x="34" y="282" class="sub">frame &amp;</text>
+  <text x="34" y="298" class="sub">lead weight</text>
+  <path class="lead" d="M96 282 L 104 262"/>
+
+  <!-- labels: right column -->
+  <path class="lead" d="M276 156 L 330 116"/>
+  <text x="336" y="112" class="lbl">Surface floats</text>
+  <text x="336" y="130" class="mono">5 × 0.57 kg</text>
+
+  <path class="lead" d="M288 250 L 380 236"/>
+  <text x="386" y="216" class="lbl">Flotation string</text>
+  <text x="386" y="234" class="mono">4 × 1.05 kg, 2 × 2.3 kg</text>
+  <text x="386" y="252" class="sub">~7.5 m long; isolates the array</text>
+  <text x="386" y="268" class="sub">from surface waves</text>
+
+  <path class="lead" d="M196 300 L 140 330"/>
+  <text x="34" y="344" class="lbl">Hydrophone cable</text>
+  <text x="34" y="362" class="sub">slack from the drum,</text>
+  <text x="34" y="378" class="sub">strengthened, ~100 m</text>
+
+  <path class="lead" d="M356 405 L 386 405"/>
+  <text x="392" y="400" class="lbl">Drogue</text>
+  <text x="392" y="418" class="sub">at ~15 m, for stability</text>
+
+  <path class="lead" d="M240 470 L 160 470"/>
+  <text x="34" y="460" class="lbl">Bungee</text>
+  <text x="34" y="478" class="mono">2 × 3 m, 10 mm</text>
+  <text x="34" y="496" class="sub">absorbs heave</text>
+
+  <path class="lead" d="M284 649 L 386 626"/>
+  <text x="392" y="630" class="lbl">Orientation sensor</text>
+
+  <path class="lead" d="M290 718 L 386 700"/>
+  <text x="392" y="696" class="lbl">2-channel hydrophone array</text>
+  <text x="392" y="714" class="sub">depth sensor in the streamer</text>
+  <text x="392" y="730" class="mono">~100 m deep</text>
+
+  <path class="lead" d="M290 791 L 386 791"/>
+  <text x="392" y="796" class="lbl">Terminal weight</text>
+  <text x="392" y="814" class="mono">6 kg</text>
+
+  <!-- legend -->
+  <g transform="translate(34 800)">
+    <line x1="0" y1="0" x2="22" y2="0" class="rope"/>
+    <text x="30" y="4" class="dim">rope</text>
+    <line x1="0" y1="20" x2="22" y2="20" stroke="#58D68D" stroke-width="2.2"/>
+    <text x="30" y="24" class="dim">hydrophone cable</text>
+  </g>
+</svg>

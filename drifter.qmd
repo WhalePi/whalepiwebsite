@@ -1,0 +1,155 @@
+---
+title: "WhalePi Drifter"
+subtitle: "WhalePi as an autonomous drifting hydrophone"
+---
+
+The WhalePi drifter is our current implementation of WhalePi: a passive acoustic recorder that is
+left to **drift at sea, unattended, for days or weeks**, recording high-quality broadband sound with
+its position and hydrophone depth. It is one way of using WhalePi rather than the only one — the same
+recorder could be moored, towed or cabled, and could run PAMGuard's detectors instead of, or as well
+as, recording raw audio.
+
+::: {.wp-specs}
+::: {.wp-spec}
+[Computer]{.k}
+
+[Pi Zero 2 W]{.v}
+:::
+::: {.wp-spec}
+[Audio]{.k}
+
+[2 ch @ 384 kHz]{.v}
+:::
+::: {.wp-spec}
+[Format]{.k}
+
+[.sud (X3, lossless)]{.v}
+:::
+::: {.wp-spec}
+[Sensors]{.k}
+
+[GPS + depth]{.v}
+:::
+::: {.wp-spec}
+[Hydrophone]{.k}
+
+[~100 m deep]{.v}
+:::
+::: {.wp-spec}
+[Power]{.k}
+
+[12.8 V 50 Ah]{.v}
+:::
+:::
+
+## Why a drifter?
+
+Drifting hydrophones are a flexible way of monitoring cetaceans, other soniferous animals such as seals
+and fish, and man-made noise. Because they drift with the water they are quiet — there is no flow
+noise from a mooring or a towing vessel — and they suit open-ocean work on **deep-diving whales such
+as beaked whales**, which are hard to survey from ships.
+
+A driving aim of the design is to make this kind of monitoring accessible: a **low-cost system with
+low technical barriers** that can be deployed at scale for wide coverage in space and time. It is an
+open-source project, and we encourage others to copy and adapt both the hardware and the software.
+
+![Typical configuration for open-ocean monitoring: the buoy and recorder at the surface, a string of
+floats, a drogue for stability, a bungee to isolate the hydrophone from surface motion, and a
+two-channel hydrophone array with a terminal weight at around 100 m.](images/drifter_diagram.svg){width=80% fig-align="center"}
+
+## How it works
+
+The hydrophone array hangs vertically on strengthened cable at a depth of **about 100 m**. At that
+depth the signal-to-noise ratio is good, and the two hydrophones can tell the clicks of beaked whales
+apart from those of dolphins, which are made closer to the surface. Recording the **surface
+reflection** of each click from a deep diver means the range and depth of the animal can be worked out
+later. In coastal waters a shallower hydrophone is more appropriate.
+
+The array connects to a buoy — an inexpensive, globally available **polypropylene drum** — which
+contains the WhalePi recorder and a battery. A string of floats supports the array near neutral
+buoyancy and isolates it from surface waves, and a drogue keeps the system steady.
+
+### The recorder
+
+![The WhalePi recorder in its waterproof case: Raspberry Pi Zero 2 W, the E1DA COSMOS ADC, and the
+power and connector board.](images/manual/image2.jpg){width=75% fig-align="center"}
+
+![How the parts connect: the hydrophone's two channels go to the COSMOS ADC; the ADC and GPS connect to
+the Pi through a USB hub; the depth sensor is read by a small ADC on the Pi's I²C bus.](images/recorder_wiring.svg){fig-align="center"}
+
+At the heart of the recorder is a **Raspberry Pi Zero 2 W** running WhalePi — PAMGuard under the
+control of the WhalePiDog watchdog. In the drifter configuration PAMGuard:
+
+- records **two acoustic channels at 384 kHz** through an **E1DA COSMOS** 24-bit ADC, saving them as
+  compressed `.sud` files — enough bandwidth for every cetacean, from baleen whales to porpoises;
+- logs **GPS** position and time from an external receiver (the Pi has no clock of its own, so GPS
+  also sets the time);
+- reads the **hydrophone depth** from a 4–20 mA pressure sensor in the streamer, through an ADS1015
+  analogue-to-digital converter;
+- writes the audio and a database of the ancillary data to the SD card.
+
+The Pi runs headless — there is no screen. In the field it is checked and controlled from the
+**WhalePi phone app** over Bluetooth, and back at base the SD card is read with **WhalePi Host**. See
+the [Drifter Field Guide](drifter-guide.qmd) for the full procedure.
+
+### Doing more than recording
+
+The drifter records raw audio because that keeps every option open for analysis later. But it is
+running full PAMGuard, so the same hardware can run **real-time detectors** — clicks, whistles, moans
+— and store only the detections. Detections are far smaller than raw audio, so a detector-only
+deployment can run for much longer on the same card, and with a suitable link could report what it
+hears in near real time.
+
+### Tracking
+
+A drifter has to be found again. Each one carries **two independent trackers**:
+
+- a **satellite tracker** (SPOT Trace, SMARTOne or the solar-powered Iridium Edge) that reports
+  positions to a web portal, and
+- a **LoRa tracker** using inexpensive [Meshtastic](https://meshtastic.org) nodes, which talks directly
+  to a base station on the boat over tens of kilometres, with no subscription — and can relay positions
+  from distant drifters through nearer ones.
+
+![A WhalePi drifter after deployment, with its mast and flag.](images/manual/image37.jpg){width=55% fig-align="center"}
+
+## Hydrophone arrays
+
+Most of the arrays follow a common pattern: a length of Kevlar-strengthened hydrophone cable ending in
+an oil-filled 35 mm polyurethane streamer that holds a pair of hydrophones and preamplifiers, and a
+pressure sensor. Several variants have been built to explore what works best.
+
+**Array #1 — dual streamer.** Two stereo streamers at 50 m and 150 m on a 150 m cable, each with 30 cm
+hydrophone spacing. Comparing detection rates at the two depths will show the best depth for
+monitoring; crossing bearings from the upper and lower pairs can locate animals without surface-bounce
+analysis; and the arrangement could follow the vertical migration of vocal animals in the deep
+scattering layer.
+
+**Array #2 — interchangeable streamers.** A 100 m cable ending in a SubConn wet-mate connector, so
+different streamers can be fitted:
+
+- **2A** — four hydrophones with separations from 10 cm to 1.2 m, to compare bearing accuracy, plus a
+  low-frequency element.
+- **2B** — a 3D array: four hydrophones in a tetrahedron inside an acoustically transparent polythene
+  tube, with an orientation sensor, giving a true 3D bearing to each sound.
+- **2C** — a "plumb bob": a weighted pair of hydrophones hanging freely inside an outer tube, so the
+  pair stays vertical even when currents push the cable off vertical — better localisation without an
+  orientation sensor and with less terminal weight to haul back.
+
+**Array #3** — a 100 m cable with four elements:
+
+| Element | Preamp and low-cut filter | Hydrophone element | Position in streamer (m) |
+|---|---|---|---|
+| 2 | SMRU 20 Hz | Neptune | 0 |
+| 1 | Magrec 100 Hz | MER | 0.61 |
+| 0 | Magrec 100 Hz | MER | 1.1 |
+| 3 | SMRU 20 Hz | MER | 1.905 |
+
+: Array #3 elements, ordered by position. Element order differed for the 2025 Madeira and Arctic
+deployments.
+
+## Build your own
+
+Everything needed is open: the WhalePi software is on [GitHub](https://github.com/WhalePi), the
+recorder is built from off-the-shelf parts, and the buoy is a standard plastic drum. Start with the
+[one-line installer](firmware.qmd#install), then follow the
+[Drifter Field Guide](drifter-guide.qmd) for assembly, checks, deployment and recovery.

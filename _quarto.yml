@@ -1,0 +1,54 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+
+website:
+  title: "WhalePi"
+  description: "Low-cost, flexible passive acoustic recording on a Raspberry Pi running PAMGuard."
+  favicon: images/whalepi_icon.png
+  site-url: https://whalepi.github.io
+  repo-url: https://github.com/WhalePi
+  page-navigation: true
+  back-to-top-navigation: true
+  navbar:
+    logo: images/whalepi_icon.png
+    title: "WhalePi"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: firmware.qmd
+        text: Firmware
+      - href: drifter.qmd
+        text: WhalePi Drifter
+      - text: Guides
+        menu:
+          - href: guide.qmd
+            text: User Guide
+          - href: drifter-guide.qmd
+            text: Drifter Field Guide
+      - href: software.qmd
+        text: Software
+    right:
+      - icon: github
+        href: https://github.com/WhalePi
+        aria-label: WhalePi on GitHub
+  page-footer:
+    left: "WhalePi — open-source passive acoustic monitoring on Raspberry Pi"
+    right:
+      - text: "Powered by PAMGuard"
+        href: https://www.pamguard.org
+      - icon: github
+        href: https://github.com/WhalePi
+
+format:
+  html:
+    theme: [darkly, theme/whalepi.scss]
+    css: theme/styles.css
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    link-external-newwindow: true
+    smooth-scroll: true
+    lightbox: auto

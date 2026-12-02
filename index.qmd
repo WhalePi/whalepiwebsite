@@ -1,0 +1,74 @@
+---
+title: "WhalePi"
+pagetitle: "WhalePi — passive acoustic monitoring on a Raspberry Pi"
+toc: false
+title-block-banner: false
+page-layout: full
+---
+
+```{=html}
+<style>#title-block-header{display:none}</style>
+```
+
+::: {.wp-hero}
+```{=html}
+<img src="images/whalepi_icon.png" alt="WhalePi icon">
+```
+
+::: {}
+# WhalePi
+
+[A Raspberry Pi running PAMGuard — a flexible, low-cost acoustic recorder]{.wp-tagline}
+
+WhalePi turns a Raspberry Pi Zero 2 W (or another Raspberry Pi) into a passive acoustic
+monitoring system by running [PAMGuard](https://www.pamguard.org) headless on it. Add a
+24-bit sound card, a hydrophone and a battery and you have a recorder that can capture
+everything from blue whale calls to porpoise clicks, log GPS and sensor data, and run
+PAMGuard's real-time detectors — all using low-cost, off-the-shelf components.
+:::
+:::
+
+## Get started
+
+::: {.wp-cards}
+[[]{.bi .bi-pc-display .wp-card-icon} [WhalePi Host]{.wp-card-title} [Desktop program for copying recordings off a WhalePi SD card. Reads the Pi's ext4 partition on Windows and macOS with no drivers.]{.wp-card-text} [Download installer →]{.wp-card-action}]({{< var whalepihost-download >}}){.wp-card}
+
+::: {.wp-card}
+[]{.bi .bi-phone .wp-card-icon} [WhalePi app]{.wp-card-title} [Connect to a WhalePi over Bluetooth: live audio levels, GPS, depth, start and stop. For Android and iPhone/iPad.]{.wp-card-text} [[[]{.bi .bi-android2} Android APK →]({{< var android-apk >}}) [[]{.bi .bi-apple} App Store →]({{< var appstore-url >}})]{.wp-card-action}
+:::
+
+[[]{.bi .bi-cpu .wp-card-icon} [WhalePi Firmware]{.wp-card-title} [Turn a Raspberry Pi into a WhalePi: PAMGuard, the watchdog and Bluetooth, installed with one line of code.]{.wp-card-text} [Install on a Pi →]{.wp-card-action}](firmware.qmd){.wp-card}
+:::
+
+## What is WhalePi?
+
+Cetaceans use more than twelve octaves, from the ~100 Hz calls of blue whales to the 130 kHz clicks
+of porpoises and *Kogia*. Recording all of them needs a high sample rate, a high dynamic range and
+ideally more than one channel. WhalePi gets there by running PAMGuard — the open-source standard for
+detecting, classifying and localising marine mammal sounds — on inexpensive hardware:
+
+- **A Raspberry Pi** — optimised for the Raspberry Pi Zero 2 W, whose low power draw allows days to
+  weeks of autonomous running on a 12 V battery or solar power. Other Raspberry Pi boards work too.
+- **A 24-bit sound card** — the E1DA COSMOS ADC records two channels at up to 384 kHz each.
+- **PAMGuard**, configured for the job: record raw audio, run detectors and save only what they find,
+  or both — logging GPS, depth, temperature and other sensors alongside.
+- **WhalePiDog**, a watchdog that starts PAMGuard, restarts it if it stops responding, and lets you
+  check and control it over Bluetooth from the WhalePi phone app.
+
+Data are stored in PAMGuard's own formats, so everything a WhalePi collects opens directly in the full
+desktop version of PAMGuard for analysis.
+
+WhalePi will not replace a SoundTrap or a C-POD, but it is a good fit wherever flexibility, cost or
+real-time access matter.
+
+::: {.wp-cards}
+[[]{.bi .bi-water .wp-card-icon} [WhalePi Drifter]{.wp-card-title} [Our current build: a drifting buoy recording two channels at 384 kHz, GPS and hydrophone depth for days at a time.]{.wp-card-text} [See the drifter →]{.wp-card-action}](drifter.qmd){.wp-card}
+
+::: {.wp-card}
+[]{.bi .bi-book .wp-card-icon} [Guides]{.wp-card-title} [Setting up and using a WhalePi and getting the data off it, and preparing, deploying and recovering the drifter.]{.wp-card-text} [[User guide →](guide.qmd) [Drifter field guide →](drifter-guide.qmd)]{.wp-card-action}
+:::
+
+[[]{.bi .bi-boxes .wp-card-icon} [Software]{.wp-card-title} [PAMGuard, SUD Unarchiver, WhalePiDog and the other programs that make up the WhalePi toolkit.]{.wp-card-text} [Browse software →]{.wp-card-action}](software.qmd){.wp-card}
+
+[[]{.bi .bi-github .wp-card-icon} [Source code]{.wp-card-title} [Everything is open source. Copy it, adapt it and contribute back.]{.wp-card-text} [github.com/WhalePi →]{.wp-card-action}](https://github.com/WhalePi){.wp-card}
+:::

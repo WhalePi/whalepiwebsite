@@ -1,0 +1,69 @@
+/*-- scss:defaults --*/
+// WhalePi palette — the same colours as WhalePi Host and the phone app.
+$wp-background:    #121218;
+$wp-surface:       #1E1E26;
+$wp-surface-light: #2A2A35;
+$wp-primary:       #5DADE2;
+$wp-primary-dim:   #3498DB;
+$wp-green:         #58D68D;
+$wp-red:           #E74C3C;
+$wp-yellow:        #F4D03F;
+$wp-text:          #E8E8E8;
+$wp-text-dim:      #B0B0B0;
+$wp-grey:          #6C6C7A;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace:  "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+$headings-font-family:   $font-family-monospace;
+$headings-font-weight:   700;
+
+$body-bg:            $wp-background;
+$body-color:         $wp-text;
+$link-color:         $wp-primary;
+$link-hover-color:   lighten($wp-primary, 12%);
+$primary:            $wp-primary;
+$secondary:          $wp-surface-light;
+$success:            $wp-green;
+$danger:             $wp-red;
+$warning:            $wp-yellow;
+$info:               $wp-primary-dim;
+$text-muted:         $wp-text-dim;
+$border-color:       $wp-surface-light;
+
+$navbar-bg:          $wp-surface;
+$navbar-fg:          $wp-text;
+$navbar-hl:          $wp-primary;
+$footer-bg:          $wp-surface;
+$footer-fg:          $wp-text-dim;
+
+$code-color:         $wp-yellow;
+$code-block-bg:      #0C0C11;
+$table-color:        $wp-text;
+$table-border-color: $wp-surface-light;
+
+$toc-color:          $wp-text-dim;
+
+/*-- scss:rules --*/
+.navbar {
+  border-bottom: 1px solid $wp-surface-light;
+  font-family: $font-family-monospace;
+}
+.navbar-brand .navbar-title { font-weight: 700; }
+.navbar-logo { max-height: 34px; border-radius: 7px; }
+
+h1, h2, h3, h4 { color: $wp-text; }
+h2 { color: $wp-primary; border-bottom: 1px solid $wp-primary-dim !important; padding-bottom: .3rem; }
+h3 { color: $wp-text; }
+
+.nav-footer { border-top: 1px solid $wp-surface-light; font-family: $font-family-monospace; font-size: .8rem; }
+
+div.sourceCode, pre { border: 1px solid $wp-surface-light; border-radius: 6px; }
+pre code { color: $wp-green; }
+
+.callout { background: $wp-surface; }
+.table { --bs-table-bg: transparent; }
+.table > thead { color: $wp-primary; font-family: $font-family-monospace; font-size: .85rem; }
+
+#TOC .nav-link.active, .sidebar nav[role=doc-toc] ul > li > a.active { color: $wp-primary !important; border-left-color: $wp-primary !important; }

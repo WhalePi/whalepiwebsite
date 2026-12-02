@@ -1,0 +1,107 @@
+---
+title: "WhalePi Firmware"
+subtitle: "Install WhalePi on a Raspberry Pi with one line"
+---
+
+The WhalePi firmware is everything that runs on the Raspberry Pi: PAMGuard, the WhalePiDog
+watchdog that starts and monitors it, and the Bluetooth support the phone app talks to. One
+command installs all of it on a fresh Raspberry Pi.
+
+## Install
+
+::: {.wp-panel}
+::: {.wp-panel-header}
+[1]{.wp-step} Prepare the Pi
+:::
+::: {.wp-panel-body}
+Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to write **Raspberry Pi OS Lite
+(64-bit)** to an SD card, with the username `whalepi` and your Wi-Fi details. Boot the Pi and log
+in with a keyboard and screen, over SSH, or with Raspberry Pi Connect.
+:::
+:::
+
+::: {.wp-panel}
+::: {.wp-panel-header}
+[2]{.wp-step} Run the installer — one line
+:::
+::: {.wp-panel-body}
+With the Pi connected to the internet, paste this into its terminal:
+
+```bash
+curl -sSL https://raw.githubusercontent.com/WhalePi/install_whalepi/main/install_whalepi.sh | sudo bash
+```
+
+It asks for a unit number (type `13` and the unit becomes **WhalePi_13**, with recordings named
+`PAM13_…`), then installs Java, Bluetooth support and PAMGuard, and sets up the `whalepidog`
+service so PAMGuard starts every time the Pi powers on.
+:::
+:::
+
+::: {.wp-panel}
+::: {.wp-panel-header}
+[3]{.wp-step} Connect with the app
+:::
+::: {.wp-panel-body}
+Reboot, open the WhalePi app on your phone and pick the unit from the Bluetooth list. Prefer
+`apt`, or want to do it by hand? See the
+[install_whalepi repository](https://github.com/WhalePi/install_whalepi) for the `.deb` package,
+the manual steps and [troubleshooting](https://github.com/WhalePi/install_whalepi/blob/main/troubleshoot.md).
+:::
+:::
+
+For more detail on setting up the SD card, see [Setting up a WhalePi](guide.qmd#setting-up-a-whalepi)
+in the user guide.
+
+## How it works
+
+![How the pieces fit together on and around the Raspberry Pi.](images/firmware_diagram.svg){fig-align="center"}
+
+The firmware is made of two programs on the Pi, plus the tools you use to talk to them.
+
+### PAMGuard, headless
+
+[PAMGuard](https://www.pamguard.org) does the real work. On the Pi it runs **headless** (with the
+`-nogui` flag): there is no window, but it is the same PAMGuard that runs on a desktop. What it does
+is set by a **`.psfx` configuration file** — the list of modules to run and their settings. The
+standard WhalePi configuration acquires sound from the sound card, records it to compressed `.sud`
+files, logs GPS and analogue sensors, and writes everything to a database. Because it is full
+PAMGuard, the configuration can just as easily run click, whistle or other detectors, and save only
+what they find. You build and test a configuration on a desktop, then copy it to the Pi.
+
+### WhalePiDog, the watchdog
+
+A recorder left at sea has to look after itself, so PAMGuard is never started directly.
+[WhalePiDog](https://github.com/WhalePi/whalepidog) is started by `systemd` every time the Pi boots,
+and it:
+
+- **launches PAMGuard** with the configuration named in `whalepidog_settings.json`;
+- **pings it over UDP** and, if PAMGuard stops answering or its process dies, kills and restarts it;
+- remembers whether the unit was recording (**deploy mode**), so after a power cut or reboot it
+  starts recording again by itself — or stays idle if it had been stopped;
+- runs a **Bluetooth Low Energy server**, so the phone app can see and control the recorder;
+- draws a **terminal display** — audio meters, recorder state and disk space, GPS, sensors and CPU
+  temperature — in a `tmux` session you can attach to;
+- handles **data commands**: copying recordings to a USB drive and clearing the card.
+
+Commands from the app and the terminal go to WhalePiDog, which answers some itself and passes the
+rest — `start`, `stop`, `summary` — to PAMGuard over UDP.
+
+### Talking to a WhalePi
+
+| Tool | Connects by | Good for |
+|---|---|---|
+| [WhalePi app](software.qmd#whalepi-app) | Bluetooth LE | Checks and start/stop in the field — no cables, no network |
+| Terminal display (`tmux attach -t pamguard`) | SSH, Raspberry Pi Connect, or keyboard and screen | A faster-updating view, PAMGuard's log and a resource monitor, for testing and troubleshooting |
+| [WhalePi Host](software.qmd#whalepi-host) | The SD card, in a laptop | Downloading data, clearing the card, editing settings |
+| USB drive | Plugged into the Pi | Copying data off with `copydata` without removing the card |
+
+### Where the data goes
+
+Everything is written to the Pi's SD card (up to 1 TB): recordings as `.sud` files in day folders,
+a SQLite database of GPS, sensor and recorder data, and — if detectors are running — PAMGuard binary
+files, which are far smaller than raw audio. The card's data partition is Linux ext4, which
+[WhalePi Host](software.qmd#whalepi-host) reads directly on Windows and macOS. All of it opens in
+desktop PAMGuard for analysis.
+
+For day-to-day use — connecting, checking, getting the data off — see the
+[user guide](guide.qmd).

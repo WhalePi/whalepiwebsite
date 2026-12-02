@@ -1,0 +1,183 @@
+---
+title: "Software"
+subtitle: "The programs that make up the WhalePi toolkit — all free and open source."
+---
+
+WhalePi is built from a handful of programs. Some run on the Raspberry Pi, some on your phone and
+some on a laptop back at base. Descriptions below are taken from each project's GitHub repository,
+where you will also find full documentation and source code.
+
+| Program | Runs on | What it is for |
+|---|---|---|
+| [PAMGuard](#pamguard) | Pi, Windows, macOS, Linux | Recording, detection and analysis |
+| [WhalePiDog](#whalepidog) | Raspberry Pi | Starts and watches PAMGuard; Bluetooth control |
+| [WhalePi installer](#whalepi-installer) | Raspberry Pi | One-line setup of a new Pi |
+| [WhalePi app](#whalepi-app) | Android, iOS | Field checks and start/stop over Bluetooth |
+| [WhalePi Host](#whalepi-host) | Windows, macOS | Copy data off (and clear) the SD card |
+| [SUD Unarchiver](#sud-unarchiver) | Windows, macOS, Linux | Decompress and check `.sud` recordings |
+| [SUD Time Fixer](#sud-time-fixer) | Windows, macOS | Correct the timestamps of `.sud` files |
+| [PAMGuard plugins & utilities](#pamguard-plugins-and-utilities) | Raspberry Pi | Bluetooth, analogue sensors, sound-card checks |
+
+## PAMGuard
+
+::: {.wp-software}
+::: {}
+PAMGuard does **detection, classification and localisation of marine mammal and other bioacoustic
+signals**. It is a modular program: you assemble a workflow from modules — sound acquisition,
+recording, click and whistle detectors, GPS, sensors, databases — and it runs in real time or over
+recorded data. WhalePi runs PAMGuard headless (no screen) on the Raspberry Pi, and everything it
+records opens in the desktop version for analysis.
+
+Since version 2.02 PAMGuard reads SoundTrap-style `.sud` files directly, so WhalePi recordings can be
+processed without decompressing them first.
+
+::: {.wp-links}
+[[]{.bi .bi-globe} pamguard.org](https://www.pamguard.org)
+[[]{.bi .bi-download} Download](https://github.com/PAMGuard/PAMGuard/releases/latest)
+[[]{.bi .bi-github} PAMGuard/PAMGuard](https://github.com/PAMGuard/PAMGuard)
+:::
+:::
+:::
+
+> Gillespie, D., Macaulay, J., Oswald, M. and Roch, M. (2026). PAMGuard: Application software for
+> passive acoustic detection, classification, and localisation of animal sounds. *The Journal of the
+> Acoustical Society of America*, 159(1), 437–443.
+
+## WhalePiDog
+
+A terminal-based **watchdog for PAMGuard** designed to run on a Raspberry Pi. WhalePiDog launches
+PAMGuard as a headless subprocess, monitors its health over UDP, handles Bluetooth commands from the
+phone app, and automatically restarts PAMGuard if it stops responding.
+
+- **Automatic restart** if PAMGuard stops answering pings or its process dies.
+- **Live terminal UI** with a summary view (per-channel dB meters, recorder state and disk space, GPS
+  fix, analogue sensors, CPU temperature), the raw summary XML, and PAMGuard's log.
+- **Deploy mode** — sends `start` automatically once PAMGuard is up, for unattended deployments.
+- **Bluetooth** — receives commands from the WhalePi app: `status`, `summary`, `start`, `stop`, copy
+  data to USB, and more.
+
+All of its settings live in `whalepidog_settings.json`; the README documents every field.
+
+::: {.wp-links}
+[[]{.bi .bi-github} WhalePi/whalepidog](https://github.com/WhalePi/whalepidog)
+:::
+
+## WhalePi installer
+
+Sets up a fresh Raspberry Pi as a WhalePi with **a single command**: installs Java 21, Bluetooth
+support and tmux, downloads PAMGuard, configures the Pi, and installs the `whalepidog` systemd service
+so PAMGuard starts on boot.
+
+```bash
+curl -sSL https://raw.githubusercontent.com/WhalePi/install_whalepi/main/install_whalepi.sh | sudo bash
+```
+
+A `.deb` package is also available for `apt` users, and the repository has step-by-step manual
+instructions and a troubleshooting guide.
+
+::: {.wp-links}
+[[]{.bi .bi-github} WhalePi/install_whalepi](https://github.com/WhalePi/install_whalepi)
+[[]{.bi .bi-tools} Troubleshooting](https://github.com/WhalePi/install_whalepi/blob/main/troubleshoot.md)
+:::
+
+## WhalePi app
+
+::: {.wp-software}
+![](images/software/whalepi_app.png){fig-alt="The WhalePi app summary screen"}
+
+::: {}
+A Flutter mobile app for talking to WhalePi devices over **Bluetooth Low Energy**.
+
+- **Device list** — scan for and connect to nearby WhalePi units.
+- **Summary tab** — a dashboard of PAMGuard's state: per-channel audio levels, GPS position and fix,
+  recorder state, current file and size, free disk space, database writes and Pi temperature. Tap
+  **Refresh**, or turn on **Auto** to poll every few seconds; **Start** and **Stop** control PAMGuard.
+- **Terminal tab** — send any WhalePiDog command and see timestamped replies, with HEX mode and
+  configurable line endings.
+- **Test mode** — a built-in simulator, so you can try the app without hardware.
+
+::: {.wp-links}
+[[]{.bi .bi-android2} Android APK]({{< var android-apk >}})
+[[]{.bi .bi-apple} App Store]({{< var appstore-url >}})
+[[]{.bi .bi-github} WhalePi/whalepi_flutter](https://github.com/WhalePi/whalepi_flutter)
+:::
+:::
+:::
+
+## WhalePi Host
+
+::: {.wp-software}
+![](images/software/screenshot.png){fig-alt="WhalePi Host main window"}
+
+::: {}
+A small desktop program for **getting data off a WhalePi SD card**. A WhalePi card keeps its
+recordings on a Linux ext4 partition that Windows and macOS cannot normally read. WhalePi Host reads
+that partition itself, with no driver to install.
+
+1. **Pick the card** from the drive list and press Read.
+2. **See what's on it** — it reads the unit's serial number and paths from
+   `whalepidog_settings.json` and lists the recordings (by day), the database, the PAMGuard
+   configuration and any binary files.
+3. **Download** what you tick into a folder named for the unit and the time.
+4. **Clear the card** for the next deployment — it asks twice first.
+
+A **Settings** tab edits the unit's `whalepidog_settings.json` as a form.
+
+::: {.wp-links}
+[[]{.bi .bi-download} Download]({{< var whalepihost-download >}})
+[[]{.bi .bi-github} WhalePi/whalepihost](https://github.com/WhalePi/whalepihost)
+:::
+:::
+:::
+
+## SUD Unarchiver
+
+::: {.wp-software}
+![](images/software/sudunarchiver.png){fig-alt="SUD Unarchiver"}
+
+::: {}
+WhalePi saves audio as **`.sud` files** — the losslessly compressed (X3) format used by SoundTrap
+recorders. PAMGuard reads them directly, but sometimes you want plain `.wav` files for other programs,
+or just the metadata. SUD Unarchiver is an easy-to-use decompressor with features not found in
+SoundTrap's or PAMGuard's own tools:
+
+- Decompress every `.sud` file in a folder and its sub-folders.
+- Choose which data inside the files to extract.
+- **Check a deployment** for common problems (empty files, missing sensor files, unreadable audio)
+  before decompressing it.
+- Plot spectrograms to see at a glance whether a deployment recorded properly.
+- Multi-threaded, and cross-platform (Windows, macOS and Linux).
+
+::: {.wp-links}
+[[]{.bi .bi-download} Download](https://github.com/Sound-Net/sudunarchiver/releases/latest)
+[[]{.bi .bi-github} Sound-Net/sudunarchiver](https://github.com/Sound-Net/sudunarchiver)
+:::
+:::
+:::
+
+## SUD Time Fixer
+
+A small desktop app that **shifts the recorded time of `.sud` files by a fixed offset** — for when a
+recorder's clock was set wrong. It corrects the time in every chunk header and in the XML metadata
+(recomputing the checksums), and can optionally rename the files and shift their modified dates.
+Corrected copies can go to a new folder, or the originals can be overwritten safely.
+
+::: {.wp-links}
+[[]{.bi .bi-github} WhalePi/sudfixer](https://github.com/WhalePi/sudfixer)
+:::
+
+## PAMGuard plugins and utilities
+
+**PAMRPiBluetooth** — a PAMGuard plugin that adds a serial Bluetooth connection module. It puts the
+Raspberry Pi into pairing mode so a phone, tablet or computer can connect, and passes any text it
+receives to PAMGuard as a command (`start`, `stop`, …).
+[[]{.bi .bi-github} WhalePi/PAMRPiBluetooth](https://github.com/WhalePi/PAMRPiBluetooth){.wp-links}
+
+**Analogue ADS plugin** — reads an **ADS1015** 12-bit ADC over the Pi's I2C bus, so PAMGuard can log
+analogue sensors such as the WhalePi drifter's pressure (depth) sensor or battery voltage.
+[[]{.bi .bi-github} WhalePi/AnologADSPlugin](https://github.com/WhalePi/AnologADSPlugin){.wp-links}
+
+**Sound Check** — a terminal audio level meter using the standard Java Sound API. Pick an input device
+and sample rate and watch RMS and peak meters for each channel, with clip detection — handy for
+checking a sound card on a headless Pi.
+[[]{.bi .bi-github} WhalePi/soundcheck](https://github.com/WhalePi/soundcheck){.wp-links}

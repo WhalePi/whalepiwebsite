@@ -1,0 +1,7 @@
+# Links used across the site. Change them here and every page picks them up.
+whalepihost-download: https://github.com/WhalePi/whalepihost/releases/latest
+android-apk: https://github.com/WhalePi/whalepi_flutter/releases/latest/download/app-release.apk
+android-releases: https://github.com/WhalePi/whalepi_flutter/releases/latest
+# No country code in the URL, so each visitor lands on their own country's App Store.
+appstore-url: https://apps.apple.com/app/whalepi/id6804233959
+install-script: https://raw.githubusercontent.com/WhalePi/install_whalepi/main/install_whalepi.sh
