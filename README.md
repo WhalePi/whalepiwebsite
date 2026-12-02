@@ -20,3 +20,9 @@ The theme uses the WhalePi Host / phone app palette: `theme/whalepi.scss` and `t
 quarto preview      # live preview
 quarto render       # writes the site to _site/
 ```
+
+## Publishing
+
+Every push to `main` renders the site and publishes it to GitHub Pages
+(`.github/workflows/publish.yml`). It can also be run by hand from the repository's **Actions** tab.
+In the repository settings, **Pages → Build and deployment → Source** must be set to **GitHub Actions**.
