@@ -114,28 +114,9 @@ A drifter has to be found again. Each one carries **two independent trackers**:
 
 ## Hydrophone arrays
 
-Most of the arrays follow a common pattern: a length of Kevlar-strengthened hydrophone cable ending in
+The standard drifter hydrophone array is essentially a standard towed hydrophone array sitting vertically in the water column; i.e. a length of Kevlar-strengthened hydrophone cable ending in
 an oil-filled 35 mm polyurethane streamer that holds a pair of hydrophones and preamplifiers, and a
-pressure sensor. Several variants have been built to explore what works best.
-
-**Array #1 — dual streamer.** Two stereo streamers at 50 m and 150 m on a 150 m cable, each with 30 cm
-hydrophone spacing. Comparing detection rates at the two depths will show the best depth for
-monitoring; crossing bearings from the upper and lower pairs can locate animals without surface-bounce
-analysis; and the arrangement could follow the vertical migration of vocal animals in the deep
-scattering layer.
-
-**Array #2 — interchangeable streamers.** A 100 m cable ending in a SubConn wet-mate connector, so
-different streamers can be fitted:
-
-- **2A** — four hydrophones with separations from 10 cm to 1.2 m, to compare bearing accuracy, plus a
-  low-frequency element.
-- **2B** — a 3D array: four hydrophones in a tetrahedron inside an acoustically transparent polythene
-  tube, with an orientation sensor, giving a true 3D bearing to each sound.
-- **2C** — a "plumb bob": a weighted pair of hydrophones hanging freely inside an outer tube, so the
-  pair stays vertical even when currents push the cable off vertical — better localisation without an
-  orientation sensor and with less terminal weight to haul back.
-
-**Array #3** — a 100 m cable with four elements:
+pressure sensor. The hydrophone array elements are as follows. 
 
 | Element | Preamp and low-cut filter | Hydrophone element | Position in streamer (m) |
 |---|---|---|---|
@@ -144,8 +125,6 @@ different streamers can be fitted:
 | 0 | Magrec 100 Hz | MER | 1.1 |
 | 3 | SMRU 20 Hz | MER | 1.905 |
 
-: Array #3 elements, ordered by position. Element order differed for the 2025 Madeira and Arctic
-deployments.
 
 ## Build your own
 

@@ -42,16 +42,15 @@ PAMGuard's real-time detectors — all using low-cost, off-the-shelf components.
 
 ## What is WhalePi?
 
-Cetaceans use more than twelve octaves, from the ~100 Hz calls of blue whales to the 130 kHz clicks
-of porpoises and *Kogia*. Recording all of them needs a high sample rate, a high dynamic range and
-ideally more than one channel. WhalePi gets there by running PAMGuard — the open-source standard for
+Cetaceans use more than twelve octaves, from the ~10-40 Hz calls of blue whales to the 130 kHz clicks
+of porpoises and Kogia. Recording all of them needs a high sample rate, a high dynamic range and
+ideally more than one channel. WhalePi runs PAMGuard — an open-source standard for
 detecting, classifying and localising marine mammal sounds — on inexpensive hardware:
 
 - **A Raspberry Pi** — optimised for the Raspberry Pi Zero 2 W, whose low power draw allows days to
   weeks of autonomous running on a 12 V battery or solar power. Other Raspberry Pi boards work too.
 - **A 24-bit sound card** — the E1DA COSMOS ADC records two channels at up to 384 kHz each.
-- **PAMGuard**, configured for the job: record raw audio, run detectors and save only what they find,
-  or both — logging GPS, depth, temperature and other sensors alongside.
+- **PAMGuard**, records raw compressed audio, logs GPS, depth, temperature and other sensors. Optional detector are also possible. 
 - **WhalePiDog**, a watchdog that starts PAMGuard, restarts it if it stops responding, and lets you
   check and control it over Bluetooth from the WhalePi phone app.
 
