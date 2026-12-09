@@ -5,7 +5,24 @@ toc-depth: 2
 number-sections: true
 crossref:
   chapters: false
+format:
+  html:
+    format-links: false
+  typst:
+    output-file: WhalePi-Drifter-Field-Guide.pdf
+    toc: true
+    toc-depth: 2
+    papersize: a4
+    margin:
+      x: 2cm
+      y: 2cm
+    include-in-header: pdf/header.typ
+    filters: [pdf/pdf.lua]
 ---
+
+::: {.content-visible when-format="html"}
+[[]{.bi .bi-file-earmark-pdf} Download this guide as a PDF](WhalePi-Drifter-Field-Guide.pdf){.btn .btn-outline-primary .btn-sm .wp-pdf-download download=""}
+:::
 
 ::: {.callout-note}
 This guide is adapted from the manual for the autonomous drifting hydrophone (DAMBuoy). It is a working
@@ -525,7 +542,7 @@ or third-party infrastructure.
 The WhalePi recorder logs its own GPS track, so downloading tracker data afterwards is rarely needed —
 trackers are mainly for finding the drifter.
 
-## Satellite trackers
+## Satellite trackers {.unnumbered}
 
 **SPOT Trace.** Small, light and relatively cheap, and service contracts are easy to set up and move between
 devices on the website. However, SPOT uses the Globalstar network, which has gaps in coverage, some in areas
@@ -547,7 +564,7 @@ with its solar panel facing up. Its position data can be viewed and downloaded f
 
 ![Iridium Edge Solar tracker.](images/manual/image75.png){width=35% fig-align="center"}
 
-## Direct (LoRa) trackers
+## Direct (LoRa) trackers {.unnumbered}
 
 **DogTrace.** We adapted the commercial DogTrace X30 system, made for tracking hunting dogs, and used it
 routinely to track drifters in coastal tidal waters at ranges of around 20 km. It is robust, the handheld

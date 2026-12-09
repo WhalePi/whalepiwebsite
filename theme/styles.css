@@ -132,3 +132,7 @@ figcaption, .figure-caption { color: var(--wp-text-dim) !important; font-size: .
 /* Link cards are wrapped in <p> by Pandoc: let the card fill its grid cell. */
 .wp-cards > p { display: flex; margin: 0; }
 .wp-cards > p > a.wp-card { flex: 1; }
+
+/* "Download this guide as a PDF" button at the top of the user manuals */
+.wp-pdf-download { margin-bottom: 1rem; }
+.wp-pdf-download .bi { margin-right: .35rem; }

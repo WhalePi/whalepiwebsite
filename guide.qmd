@@ -5,7 +5,24 @@ toc-depth: 2
 number-sections: true
 crossref:
   chapters: false
+format:
+  html:
+    format-links: false
+  typst:
+    output-file: WhalePi-User-Guide.pdf
+    toc: true
+    toc-depth: 2
+    papersize: a4
+    margin:
+      x: 2cm
+      y: 2cm
+    include-in-header: pdf/header.typ
+    filters: [pdf/pdf.lua]
 ---
+
+::: {.content-visible when-format="html"}
+[[]{.bi .bi-file-earmark-pdf} Download this guide as a PDF](WhalePi-User-Guide.pdf){.btn .btn-outline-primary .btn-sm .wp-pdf-download download=""}
+:::
 
 ::: {.callout-note}
 This guide covers any WhalePi — a Raspberry Pi running the WhalePi firmware. For preparing, deploying and
