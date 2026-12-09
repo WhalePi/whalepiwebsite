@@ -111,14 +111,14 @@ Full details, a `.deb` package alternative and manual steps are in the
 
 The WhalePi app runs on Android and iOS phones and tablets.
 
-**iOS** — install it from the [App Store]({{< var appstore-url >}}).
+::: {.wp-cards}
+[[]{.bi .bi-android2 .wp-card-icon} [Android]{.wp-card-title} [Download the latest APK from GitHub on your phone or tablet, then tap the downloaded file to install it.]{.wp-card-text} [Download APK →]{.wp-card-action}]({{< var android-apk >}}){.wp-card}
 
-**Android** — Android can install apps from a file. Download the
-[latest APK]({{< var android-apk >}}) from GitHub (or see all
-[releases]({{< var android-releases >}})) on your phone or tablet, then tap the downloaded file to install
-it. You may need to allow installs from your browser or file manager when asked.
+[[]{.bi .bi-apple .wp-card-icon} [iOS]{.wp-card-title} [Install the app on iPhone or iPad from the App Store.]{.wp-card-text} [App Store →]{.wp-card-action}]({{< var appstore-url >}}){.wp-card}
+:::
 
-![Scan to open the Android download page.](images/manual/image67.jpeg){width=180px fig-align="center"}
+On Android you may need to allow installs from your browser or file manager when asked. Older versions
+are on the [releases page]({{< var android-releases >}}).
 
 ## Installing WhalePi Host
 

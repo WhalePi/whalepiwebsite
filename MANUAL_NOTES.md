@@ -31,8 +31,6 @@ rendered site.
 
 ## Still to do
 
-- The QR code for the Android app (image67) is reused from the manual. Check that it points to
-  the right place.
 - New screenshots the manual asked for: the app device list showing a WhalePi unit, and a better
   Summary screenshot.
 - Checklist spreadsheet and Memento database: link to them once they are published somewhere.
