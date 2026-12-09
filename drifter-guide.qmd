@@ -246,11 +246,26 @@ that clips to a stainless ring on the hydrophone cable at the right position.](i
 
 ![The O-ring under the connector collar.](images/manual/image27.png){width=35% fig-align="center"}
 
+## Terminal weight
+
+Each hydrophone needs a terminal weight to keep the cable as close to vertical as possible while the
+drifter drifts. It is simply about **6 kg of chain**, folded and cable-tied together, with a carabiner at
+one end that clips to the bottom of the hydrophone. It travels outside the bag.
+
+![The 6 kg terminal weight: folded chain with a carabiner to clip it to the end of the
+hydrophone.](images/manual/terminal-weight.jpg){width=35% fig-align="center"}
+
 ## Trackers
 
 Each system normally has two independent trackers: a **satellite** tracker (SPOT Trace, SMARTOne or
 Iridium Edge Solar) and a **LoRa** tracker that talks directly to a base station. See
-[Appendix A](#appendix-a-trackers) for details of each.
+[Appendix A](#appendix-a-trackers) for details of each, including how to set them up.
+
+::: {.callout-important}
+## Start satellite subscriptions early
+Satellite trackers need a subscription before they will report, and activating one can take **several
+days** — longer if the tracker has not been used before. Set them up well before the deployment date.
+:::
 
 ### Satellite trackers
 
@@ -261,6 +276,8 @@ Iridium Edge Solar) and a **LoRa** tracker that talks directly to a base station
 4. Fix the tracker to the lid. SPOT and SMARTOne trackers go under the lid, inside the drum — make sure
    the correct face will point at the sky when the lid is on. Iridium Edge units screw onto a mount on top
    of the lid.
+5. Iridium Edge units are kept switched off by a magnet on the case. **Remove the magnet at deployment**,
+   or the tracker will not report.
 
 ### LoRa trackers
 
@@ -284,6 +301,7 @@ box is very handy for tools, spares and equipment.
 - Trackers charged, attached and tested — satellite and LoRa.
 - A tablet with the WhalePi checklist, the deployment database and the WhalePi app.
 - The LoRa base station (or the DogTrace handset, if used).
+- A handheld GPS, or the boat's own GPS, as a backup for checking positions at deployment and recovery.
 - Gloves for deployment and recovery.
 - Spare blanking plugs, so every connection is protected on the boat.
 - Basic tools and a power meter.
@@ -384,7 +402,8 @@ without damaging it.
 1. **At least two people** are needed to recover a drifter safely.
 2. Approach the drifter slowly, with people ready to take hold of the buoy.
 3. Once you have it, lift the buoy carefully aboard, watching that the mast does not catch on the boat.
-   Laying the drifter on its side protects the frame and cables.
+   Laying the drifter on its side protects the frame and cables. While one person holds it, another
+   hitches a rope from the drifter to the boat, so it cannot be lost if it is dropped.
 4. Tie the boat to the top end of the float string and let it ride from it.
 5. With blanking plugs ready, disconnect the hydrophone and the tracker power, and fit the plugs at once to
    keep water, salt and dirt out of the connectors.
@@ -494,6 +513,8 @@ At the end of a project, check the equipment and prepare it for storage.
 - Note the battery voltage and power used on the checklist, then charge the batteries. They can stay in the
   drums while charging.
 - Once dry, open the drum by releasing the ring clamp carefully.
+- Take out the blanking plugs and use contact cleaner on the metal pins to remove any water, salt or dirt.
+  Let the connectors dry completely before fitting the plugs again.
 - For long-term storage, **disconnect the battery**. The drum is a convenient, safe place to keep it.
   Check its voltage now and then and charge it occasionally to get the most life from it.
 - Use silica gel desiccant bags in anything closed up for a long time — recorder boxes, LoRa enclosures and
@@ -544,41 +565,116 @@ trackers are mainly for finding the drifter.
 
 ## Satellite trackers {.unnumbered}
 
-**SPOT Trace.** Small, light and relatively cheap, and service contracts are easy to set up and move between
-devices on the website. However, SPOT uses the Globalstar network, which has gaps in coverage, some in areas
-likely to be of interest; battery life is limited; and contracts are inflexible, so occasional use can be
-expensive. SPOT trackers work well attached to the inside of the drum lid, which protects them and gives
-access to an extra battery for long deployments.
+Satellite trackers all need a contract, so how flexible and costly each contract is matters as much as the
+hardware. SPOT and SMARTOne use the **Globalstar** network, which has gaps in coverage — including polar
+regions and parts of the tropical Atlantic and Indian Oceans — so check coverage for your study area.
+Iridium covers the whole globe.
+
+### SPOT Trace {.unnumbered}
+
+Small, light and relatively cheap, and service contracts are easy to set up and move between devices on
+the website. Contracts can be suspended, though there is a reactivation fee. However, battery life is
+limited, the Globalstar network has gaps in coverage, and contracts are inflexible, so occasional use can
+be expensive. SPOT trackers work well attached to the inside of the drum lid, which protects them and
+gives access to an extra battery for long deployments. They can be bought from
+[Globalstar](https://www.globalstar.com/pt-pt/products/spot-for-business/spot-trace).
 
 ![SPOT satellite tracker.](images/manual/image74.jpeg){width=35% fig-align="center"}
 
-**SMARTOne.** Much like SPOT. Subscriptions are harder to set up, but may be more flexible once in place. It
-needs (expensive) lithium batteries rather than NiMH, and it is hard to tell when they need changing. Its
-coverage has the same gaps as SPOT.
+**Setting up**
 
-**Iridium Edge Solar.** Uses the Iridium network, which covers the whole globe, and is solar powered, so it
-should keep running indefinitely. Contracts are flexible, which helps keep costs down. It costs more to buy
-than SPOT, and is too bulky and heavy to mount high on the mast; it works best mounted flat on the drum lid
-with its solar panel facing up. Its position data can be viewed and downloaded from the
-[Rock7 Core](https://core.rock7.com) website.
+1. Activate each tracker on the SPOT website, using its number. This is quicker than for the other
+   trackers — usually within a day.
+2. Fit 4 AAA batteries: Energizer Ultimate Lithium (L92) or Energizer NiMH rechargeables (NH12). The USB
+   cable supplied is not waterproof.
+3. Follow the trackers in the SPOT app on a phone or tablet, or on the SPOT website.
 
-![Iridium Edge Solar tracker.](images/manual/image75.png){width=35% fig-align="center"}
+### SMARTOne C {.unnumbered}
+
+Much like SPOT, and also on the Globalstar network. Subscriptions are harder to set up, but may be more
+flexible once in place. It needs (expensive) lithium batteries rather than NiMH, and it is hard to tell
+when they need changing. The serial number needed for activation is on the underside.
+
+![SMARTOne C satellite tracker.](images/manual/smartone.jpg){width=35% fig-align="center"}
+
+**Setting up**
+
+1. Register a [subscription](https://gtc.co.uk/products/smartone-satellite-tracker-airtime) for each
+   tracker using its serial number. There is an activation fee for each tracker, then a monthly fee; the
+   minimum term is one month, billed in whole months. Choose the unlimited message plan to get a fix every
+   30 minutes.
+2. **Allow several days.** The supplier may take a couple of days to complete the agreement, and it can
+   take another 48 hours after that before the trackers appear online.
+3. Register all trackers to the same email address so you can see them all with one login.
+4. Follow and download the tracks on the [GTC Track](https://www.gtctrack.co.uk/) portal. Software and
+   guides are in the [SMARTOne knowledge hub](https://gtc.co.uk/pages/smartone-knowledge-hub).
+5. Fit 4 AAA Energizer Ultimate Lithium (L92) batteries.
+
+### Iridium Edge Solar {.unnumbered}
+
+Uses the Iridium network, which covers the whole globe, and is solar powered, so it should keep running
+indefinitely. Contracts are flexible, which helps keep costs down. It costs more to buy than SPOT, and is
+too bulky and heavy to mount high on the mast; it works best mounted flat on the drum lid with its solar
+panel facing up. It is available from
+[GTC](https://gtc.co.uk/products/iridium-edge-solar-satellite-asset-tracker), and there is a
+[user manual](https://cdn.shopify.com/s/files/1/0618/0057/9296/files/UM_Iridium_Edge_Solar_User_Manual_v1.1_120720_2.pdf?v=1720452197).
+
+It also offers two-way communication: once deployed, it can be sent messages that change its settings. You
+might use a low reporting rate for most of a deployment, for example, and raise it when it is time to pick
+the drifter up. It can also read Bluetooth sensors, which could report the voltage of the main battery.
+
+![Iridium Edge Solar on the drifter lid (A), and close up with the magnet in place — under the orange
+film — that keeps it switched off until deployment (B).](images/manual/iridium-edge-lid.jpg){width=80% fig-align="center"}
+
+**Setting up**
+
+1. Register a subscription for each tracker using its serial number (minimum one month, billed in whole
+   months). Activation can take several days if the tracker has not been used before.
+2. Follow, configure and download the trackers on the
+   [Rock7 Core](https://core.rock7.com/Operations) website.
+3. At deployment, **remove the magnet** to switch the tracker on.
+
+### AIS beacons {.unnumbered}
+
+AIS beacons are affordable, but we do not use them. Using AIS to mark floating equipment or fishing gear is
+not legal in many places — Norwegian waters, for example — and AIS positions are broadcast publicly, so a
+drifter is likely to attract the attention of fishermen, who may take it, damage it or treat it with
+suspicion.
 
 ## Direct (LoRa) trackers {.unnumbered}
 
-**DogTrace.** We adapted the commercial DogTrace X30 system, made for tracking hunting dogs, and used it
-routinely to track drifters in coastal tidal waters at ranges of around 20 km. It is robust, the handheld
-receiver shows bearings and is easy to use in a small boat underway, and there is a good phone and tablet
-app. But the collars are an awkward shape to fit into a waterproof housing, needed modifying to take an
-external power bank, can't be set to transmit less often to save power, and are relatively expensive.
+### DogTrace {.unnumbered}
+
+We adapted the commercial [DogTrace X30](https://www.electric-collars.eu/gps-collars-for-dogs/dog-tracking-device-dog-gps-x30)
+system, made for tracking hunting dogs, and used it routinely to track drifters in coastal tidal waters at
+ranges of around 20 km. It needs no contract and sends a position every few seconds. It is robust, the
+handheld receiver shows bearing and distance and is easy to use in a small boat underway, and there is a
+good phone and tablet app (DOGTRACE GPS). But the collars are an awkward shape to fit into a waterproof
+housing, needed modifying to run from the drifter's battery, can't be set to transmit less often to save
+power, and are relatively expensive.
 
 ![DogTrace collars and handset. The collars, voltage converters and extra batteries were mounted in
 waterproof tubes.](images/manual/image77.png)
 
-**Meshtastic.** DogTrace uses LoRa — a long-range, low-power radio technology that lets small transmitters
-and receivers communicate over tens of kilometres. [Meshtastic](https://meshtastic.org) is popular, free,
-open-source software for building networks of LoRa devices, and there is a good choice of affordable LoRa
-hardware to run it. A Meshtastic tracking system has several advantages:
+![The DogTrace system: the handset showing bearing and distance (A); the red dot on the handset used to
+switch trackers on (B); and a tracker on its collar, hard-wired to a 12 V to 5 V converter with a cable to
+the power socket on the drum — note the red dot on the yellow tape (C).](images/manual/dogtrace-kit.jpg)
+
+**Setting up**
+
+1. Make sure each tracker is wired to its 12 V to 5 V converter, which plugs into the drum's tracker power.
+   On its internal battery alone a tracker lasts only about 12 hours.
+2. Put the trackers in the mast — the white polyethylene tube that carries the flag.
+3. To switch a tracker on, touch the red dot on the handset to the red dot on the tracker, several times
+   if necessary, until the tracker's light comes on.
+4. Check that every tracker shows a position in the DOGTRACE GPS app before deployment.
+
+### Meshtastic {.unnumbered}
+
+DogTrace uses LoRa — a long-range, low-power radio technology that lets small transmitters and receivers
+communicate over tens of kilometres. [Meshtastic](https://meshtastic.org) is popular, free, open-source
+software for building networks of LoRa devices, and there is a good choice of affordable LoRa hardware to
+run it. A Meshtastic tracking system has several advantages:
 
 - **Cost** — the hardware costs around a tenth as much as dog trackers.
 - **Power** — the units are easily run from an external supply, and the transmission rate can be reduced
@@ -586,6 +682,8 @@ hardware to run it. A Meshtastic tracking system has several advantages:
 - **Range** — direct range is similar to DogTrace, but Meshtastic devices form a mesh, so positions from a
   distant drifter that is out of range can be relayed through nearer ones.
 - **Practicality** — the units are easier to fit into waterproof enclosures and build into drifters.
+
+See [LoRa trackers](#lora-trackers) for the checks before deployment.
 
 # Appendix B: Tools and spares {.unnumbered}
 

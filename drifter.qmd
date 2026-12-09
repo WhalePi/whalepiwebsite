@@ -126,6 +126,54 @@ pressure sensor. The hydrophone array elements are as follows.
 | 3 | SMRU 20 Hz | MER | 1.905 |
 
 
+## Building the buoy
+
+This section is for anyone building their own drifter, or who needs to know how ours are made. For more
+detail, get in touch through [GitHub](https://github.com/WhalePi).
+
+### The PAM drum
+
+The battery and electronics are housed in blue polythene drums of a standard design approved by the
+United Nations for storing dry goods. They are inexpensive and available worldwide, and the lid is held on
+by a metal band that makes them completely waterproof. We have built systems with both **60 L and 30 L**
+drums.
+
+The drum lid is strengthened by sandwiching it between two discs of 12 mm marine plywood, bonded with
+plenty of marine sealant and six stainless steel coach bolts. This gives a strong base for the glass fibre
+mast, which carries the flag and trackers, and for the waterproof connectors that bring the hydrophone
+signals in and take power out to the trackers. After trying several options, we found the best solution
+was inexpensive **Weipu** circular waterproof connectors: female bulkhead connectors mounted on a
+3D-printed pod fixed to the lid, with the pod filled with polyurethane resin once the connections are
+made.
+
+::: {layout-ncol=2}
+![The PAM drum lid, with its connector leads.](images/manual/pam-drum-lid-wiring.jpg)
+
+![The strengthened lid in place on a drum, with the mast socket in the centre.](images/manual/pam-drum-lid.jpg)
+:::
+
+A **keel**, or underwater mast, gives the buoy good vertical stability for very little extra weight. We
+tried two designs: fitting the drum in a cage of welded, shaped stainless steel rods, and holding it in a
+web of tensioned steel wires. The stainless cage proved the more practical — in effect a dan buoy whose
+float can be opened up as a waterproof enclosure for equipment.
+
+The battery sits on a plywood base fixed to the bottom of the drum with hybrid polymer sealant, with straps
+to hold it in place. We have used **50 Ah and 100 Ah** lithium leisure batteries; the 100 Ah battery fits
+only in the larger 60 L drum.
+
+![The battery strapped to its plywood base in the drum. A watt meter shows the energy used.](images/manual/pam-drum-battery.jpg){width=60% fig-align="center"}
+
+### The mooring
+
+- **Floats.** A string of floats between the buoy and the hydrophone brings the array close to neutral
+  buoyancy — usually around 15–16 kg of buoyancy, depending on the hydrophone.
+- **Drogue.** A standard drogue, or sea anchor, as used for fishing and sailing. The size depends on the
+  drifter; ours is about 0.8 m across at its widest.
+- **Terminal weight.** About 6 kg of folded chain, clipped to the bottom of the hydrophone with a
+  carabiner.
+- **Mast.** Polyethylene tubing with welded end caps, which carries the flag and holds the DogTrace
+  trackers.
+
 ## Build your own
 
 Everything needed is open: the WhalePi software is on [GitHub](https://github.com/WhalePi), the

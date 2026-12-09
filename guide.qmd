@@ -256,6 +256,12 @@ WhalePi stores its data on the SD card in:
 | PAMGuard detector output (if detectors are used) | `PAMBinary` folder |
 | PAMGuard configuration and WhalePi settings | `/home/whalepi/pamguard_pizero` |
 
+As well as the recordings, PAMGuard stores its results in two ways: the **database**, and a set of
+**binary files** holding the output of any detectors. The audio, database and binary files must all be
+downloaded and backed up after every deployment. See
+[data storage](https://www.pamguard.org/olhelp/overview/PamMasterHelp/docs/datastorage.html) in the
+PAMGuard help for more about each.
+
 Windows and macOS cannot read these files directly, because they are on a Linux **ext4** partition.
 **WhalePi Host** is a program written for exactly this: it reads the card on a Windows or Mac computer and
 lets you download, and then delete, the recordings and database. Download it from the
