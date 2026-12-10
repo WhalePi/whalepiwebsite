@@ -157,6 +157,10 @@ SoundTrap's or PAMGuard's own tools:
 
 ## SUD Time Fixer
 
+::: {.wp-software}
+![](images/software/sudtimefixer.png){fig-alt="SUD Time Fixer"}
+
+::: {}
 A small desktop app that **shifts the recorded time of `.sud` files by a fixed offset** — for when a
 recorder's clock was set wrong. It corrects the time in every chunk header and in the XML metadata
 (recomputing the checksums), and can optionally rename the files and shift their modified dates.
@@ -164,6 +168,8 @@ Corrected copies can go to a new folder, or the originals can be overwritten saf
 
 ::: {.wp-links}
 [[]{.bi .bi-github} WhalePi/sudfixer](https://github.com/WhalePi/sudfixer)
+:::
+:::
 :::
 
 ## PAMGuard plugins and utilities

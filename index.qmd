@@ -21,7 +21,7 @@ page-layout: full
 [A Raspberry Pi running PAMGuard — a flexible, low-cost acoustic recorder]{.wp-tagline}
 
 WhalePi turns a Raspberry Pi Zero 2 W (or another Raspberry Pi) into a passive acoustic
-monitoring system by running [PAMGuard](https://www.pamguard.org) headless on it. Add a
+monitoring system by running a headless version of [PAMGuard](https://www.pamguard.org) on it. Add a
 24-bit sound card, a hydrophone and a battery and you have a recorder that can capture
 everything from blue whale calls to porpoise clicks, log GPS and sensor data, and run
 PAMGuard's real-time detectors — all using low-cost, off-the-shelf components.
@@ -57,8 +57,8 @@ detecting, classifying and localising marine mammal sounds — on inexpensive ha
 Data are stored in PAMGuard's own formats, so everything a WhalePi collects opens directly in the full
 desktop version of PAMGuard for analysis.
 
-WhalePi will not replace a SoundTrap or a C-POD, but it is a good fit wherever flexibility, cost or
-real-time access matter.
+"WhalePi will not replace broadband acoustic recorders (e.g. a SoundTrap) or a click detecting recorders (e.g. C-POD/FPOD), but it is a good fit wherever flexibility, cost or
+real-time analysis matter.
 
 ::: {.wp-cards}
 [[]{.bi .bi-water .wp-card-icon} [WhalePi Drifter]{.wp-card-title} [Our current build: a drifting buoy recording two channels at 384 kHz, GPS and hydrophone depth for days at a time.]{.wp-card-text} [See the drifter →]{.wp-card-action}](drifter.qmd){.wp-card}
